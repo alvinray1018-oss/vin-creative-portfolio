@@ -25,7 +25,9 @@ js/data/projects.js     the six concept projects (gallery + case studies)
 js/main.js              behaviour (menu, filters, modals, form, motion)
 assets/brand/           wordmark, favicon, app icons
 assets/portrait/        alvin-portrait.webp (your photo)
-assets/work/<project>/  ad images per project (SVG stand-ins today)
+assets/creatives/web/   the 24 Canva ads as WebP (used on the page)
+assets/creatives/originals/  the same 24 ads as full-size PNG (opened by the full-screen viewer)
+assets/work/<project>/  video storyboards (SVG) and the earlier SVG ad drafts
 assets/og/og-image.png  link-preview image (1200×630)
 docs/                   research, image prompts, video prompts, QA report
 tools/build-assets.mjs  regenerates the SVG ad compositions (node tools/build-assets.mjs)
@@ -41,7 +43,7 @@ tools/og-image.html     source for the link-preview image
 | Move a tool from Exploring to Currently using | `js/data/site.js` → `tools` |
 | Edit FAQ or services | `js/data/site.js` |
 | Edit a project's text | `js/data/projects.js` |
-| Add a new project | Copy one object in `js/data/projects.js`, give it a new `id`, put images in `assets/work/<id>/`. The card, filter counts and case study appear automatically. |
+| Add a new project | Copy one object in `js/data/projects.js`, give it a new `id`, export the ads from Canva, save WebP files in `assets/creatives/web/` and PNG files in `assets/creatives/originals/`, and set `src` and `full` on the cover and each variation. The card, filter counts and case study appear automatically. |
 | Replace my photo | Save a new square image as `assets/portrait/alvin-portrait.webp` (same name). A transparent cutout looks best on the lime background. |
 
 ### Receiving form messages directly
@@ -52,25 +54,23 @@ By default the form opens the visitor's email app (`mailto:`) with their message
 2. Showreel: set `showreel: { src: 'assets/video/showreel.mp4', poster: 'assets/work/...' }` in `site.js`. A real player with controls replaces the storyboards.
 3. Hover preview on a gallery card: set `previewVideo: 'assets/video/<name>.mp4'` on that project. Previews only appear when a file is set.
 
-## Assets to replace (current stand-ins)
+## Ad creatives
 
-All ads are **SVG compositions built in code** for fictional brands. They are real, finished-looking layouts, but you can swap any of them for a Canva or photo export. Keep the same file name, or change the path in `projects.js`. Prompts for each are in `docs/image-prompts.md`.
+The 24 ads (four per brand) were designed in Canva and exported at full size. Each brand has a cover (`<brand>-a`) and three variations (`-b`, `-c`, `-d`).
 
-| Project | Files |
+- On the page: `assets/creatives/web/<brand>-<a|b|c|d>.webp` (about 25–70 KB each).
+- Full-screen viewer: `assets/creatives/originals/<brand>-<a|b|c|d>.png` (exact Canva export size).
+- Sources, sizes and licence notes: `docs/creative-asset-inventory.md`.
+- Old SVG drafts compared with the new ads: `docs/before-after.md`.
+
+To replace an ad: edit it in Canva, export PNG at the same size, overwrite the PNG in `originals/`, then convert it to WebP (quality ~82) with the same name in `web/`.
+
+| Still to come | Notes |
 |---|---|
-| AURELLE | `assets/work/aurelle/aurelle-cover-4x5.svg`, `-v1-4x5`, `-v2-1x1`, `-v3-9x16` |
-| VOLTERRA | `assets/work/volterra/volterra-cover-16x9.svg`, `-v1-4x5`, `-v2-1x1`, `-v3-9x16`, `-storyboard-16x9` |
-| FORME | `assets/work/forme/forme-cover-9x16.svg`, `-v1-4x5`, `-v2-9x16`, `-v3-1x1`, `-storyboard-16x9` |
-| BREW & CO. | `assets/work/brew/brew-cover-1x1.svg`, `-v1-4x5`, `-v2-1x1`, `-v3-9x16` |
-| NOIRÉ | `assets/work/noire/noire-cover-9x16.svg`, `-v1-4x5`, `-v2-1x1`, `-v3-9x16`, `-storyboard-16x9` |
-| FLOWSTATE | `assets/work/flowstate/flowstate-cover-16x9.svg`, `-v1-1x1`, `-v2-4x5`, `-v3-9x16`, `-storyboard-16x9` |
 | Showreel | none yet (storyboards shown, labelled). Add `assets/video/showreel.mp4` when ready. |
+| Storyboards | `assets/work/<brand>/<brand>-storyboard-16x9.svg`, still the coded SVG planning boards |
 | Portrait | `assets/portrait/alvin-portrait.webp` (copied from the VA portfolio cutout) |
 | Link preview | `assets/og/og-image.png` (re-render from `tools/og-image.html` if the headline changes) |
-
-If you export PNG/JPG/WebP instead of SVG, update the file extension in `projects.js` too. Recommended: WebP, 1080 px wide (1920 for 16:9), under 300 KB each.
-
-Note: the SVG ads use system fonts (Arial Black, Helvetica/Arial, Georgia), so they look slightly different on Mac vs Windows. Exported images from Canva will not have that issue.
 
 ## Deploying to GitHub Pages (only when you decide to)
 

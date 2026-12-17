@@ -303,7 +303,7 @@
 
       <section class="cs__part" aria-labelledby="cs-var">
         <h3 class="cs__part-title" id="cs-var">Variations</h3>
-        <p class="cs__part-note">Each variation tests one change: the hook, the angle or the placement.</p>
+        <p class="cs__part-note">Each variation is designed for testing one change: the hook, the angle or the placement.</p>
         <div class="variations">
           ${p.variations.map((v, i) => `<div class="variation"><button type="button" data-view="${i + 1}" aria-label="Open ${esc(v.name)} full screen"><img src="${esc(v.src)}" alt="${esc(v.alt)}" loading="lazy"></button><h5>${esc(v.name)}, ${esc(v.ratio)}</h5><p>${esc(v.hook)}</p></div>`).join('')}
         </div>
@@ -338,8 +338,8 @@
   }
 
   function viewList(p) {
-    const l = [{ src: p.cover.src, alt: p.cover.alt, caption: `${p.brand}: cover` }];
-    p.variations.forEach((v) => l.push({ src: v.src, alt: v.alt, caption: `${p.brand}: ${v.name}, ${v.ratio}` }));
+    const l = [{ src: p.cover.full || p.cover.src, alt: p.cover.alt, caption: `${p.brand}: cover` }];
+    p.variations.forEach((v) => l.push({ src: v.full || v.src, alt: v.alt, caption: `${p.brand}: ${v.name}, ${v.ratio}` }));
     if (p.storyboard) l.push({ src: p.storyboard.src, alt: p.storyboard.alt, caption: `${p.brand}: storyboard, not a produced video` });
     return l;
   }

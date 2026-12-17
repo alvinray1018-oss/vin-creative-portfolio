@@ -1,12 +1,13 @@
 /*
   PROJECTS: the single source for the Work gallery and the case studies.
   To add a project: copy one object, change the text, point the image paths at
-  files in assets/work/<id>/, and save. No HTML edits needed.
+  files in assets/creatives/web/ (WebP) and assets/creatives/originals/ (full-size PNG), and save. No HTML edits needed.
 
   Field notes
   - id: lowercase, no spaces. Used in the URL (#work/<id>).
   - categories: any of "static", "video", "ai", "ugc", "social", "strategy".
   - cover.ratio / variations[].ratio: "9:16", "4:5", "1:1" or "16:9".
+  - full: optional full-resolution file opened by the full-screen viewer.
   - previewVideo: path to a real .mp4/.webm, or null. Hover previews only appear when a file is set.
   - storyboard: a planning board for a video concept. Not a produced video.
   - Everything here is a self-initiated concept. Do NOT add performance numbers
@@ -23,7 +24,7 @@ window.PROJECTS = [
     objective: 'Drive first purchases from cold audiences on Instagram and Facebook',
     concept: 'A fast morning-routine angle: the serum is the one step you never skip.',
     label: 'Self-Initiated Concept Project',
-    cover: { src: 'assets/work/aurelle/aurelle-cover-4x5.svg', ratio: '4:5', alt: 'AURELLE concept ad, a blush-toned serum bottle under the headline "Calm skin before coffee."' },
+    cover: { src: 'assets/creatives/web/aurelle-a.webp', full: 'assets/creatives/originals/aurelle-a.png', ratio: '4:5', alt: 'AURELLE concept ad: a blush serum bottle with a gold dropper on warm stone under the headline "Calm skin before coffee."' },
     previewVideo: null,
     identity: {
       palette: ['#EBD9D0', '#C98F76', '#8E3B2E', '#3A1F1C'],
@@ -38,22 +39,22 @@ window.PROJECTS = [
     painPoints: ['Skin feels tight and dry by mid-morning', 'Ten-step routines feel like a chore', 'Fear of products that sting or break out sensitive skin'],
     hypothesis: 'A specific, time-based pain point ("by 10 a.m.") will earn more thumb-stops than a generic beauty promise.',
     angle: 'Routine simplicity: one dependable step that fits before the first coffee.',
-    hook: '"Tight, dry skin by 10 a.m.?" as a direct question on a calm blush background.',
-    visualDirection: 'Soft blush field, one large circular shape behind the bottle, generous negative space, heavy type for contrast. No models, no before/after skin claims.',
+    hook: '"Calm skin before coffee." over a warm, sunlit product shot.',
+    visualDirection: 'Warm stone and blush tones, natural morning light, the bottle as the hero with generous negative space, and a quiet serif headline. The cover and first variation use product photos generated with Canva AI; the other two use stock photography. No before/after skin claims.',
     copy: {
       headline: 'Calm skin before coffee.',
       primary: 'Your morning is already busy. AURELLE Barrier Serum is the one step that keeps up: lightweight, fragrance-free, and made to layer under SPF.',
       description: 'Fragrance-free barrier serum, 30 ml.',
     },
-    cta: 'Shop the serum',
+    cta: 'Discover AURELLE',
     variations: [
-      { name: 'Problem hook', hook: 'Tight, dry skin by 10 a.m.?', ratio: '4:5', src: 'assets/work/aurelle/aurelle-v1-4x5.svg', alt: 'AURELLE variation with the question "Tight, dry skin by 10 a.m.?"' },
-      { name: 'Simplicity hook', hook: 'One drop. Done.', ratio: '1:1', src: 'assets/work/aurelle/aurelle-v2-1x1.svg', alt: 'AURELLE square variation reading "One drop. Done."' },
-      { name: 'Story format', hook: 'The shelfie that actually works.', ratio: '9:16', src: 'assets/work/aurelle/aurelle-v3-9x16.svg', alt: 'AURELLE 9:16 story variation reading "The shelfie that actually works."' },
+      { name: 'Slow-morning angle', hook: 'Your skin deserves a slower morning.', ratio: '4:5', src: 'assets/creatives/web/aurelle-b.webp', full: 'assets/creatives/originals/aurelle-b.png', alt: 'AURELLE 4:5 variation: a dropper over a pink serum bottle on stone, reading "Your skin deserves a slower morning."' },
+      { name: 'Product essential', hook: 'Meet your morning essential.', ratio: '1:1', src: 'assets/creatives/web/aurelle-c.webp', full: 'assets/creatives/originals/aurelle-c.png', alt: 'AURELLE square variation: the serum bottle with linen and eucalyptus, reading "Meet your morning essential."' },
+      { name: 'Story format', hook: 'Make room for a little calm.', ratio: '9:16', src: 'assets/creatives/web/aurelle-d.webp', full: 'assets/creatives/originals/aurelle-d.png', alt: 'AURELLE 9:16 story variation: the serum on a bathroom shelf in soft light, reading "Make room for a little calm."' },
     ],
     storyboard: null,
     abTests: [
-      { variable: 'Hook', a: 'Problem question ("Tight, dry skin by 10 a.m.?")', b: 'Benefit statement ("Calm skin before coffee.")', measure: 'Thumb-stop rate and CTR' },
+      { variable: 'Hook', a: 'Time-based benefit ("Calm skin before coffee.")', b: 'Slow-morning mood ("Your skin deserves a slower morning.")', measure: 'Thumb-stop rate and CTR' },
       { variable: 'Format', a: '4:5 feed static', b: '9:16 story static', measure: 'Cost per landing-page view' },
     ],
     intendedMetrics: ['Thumb-stop rate (3-second views ÷ impressions)', 'Link CTR', 'Cost per add-to-cart', 'Comment sentiment on "sensitive skin"'],
@@ -69,7 +70,7 @@ window.PROJECTS = [
     objective: 'Build consideration for a premium headphone launch with commuters',
     concept: 'Sound as the story: harsh city noise cut to sudden silence the moment the headphones go on.',
     label: 'Self-Initiated Concept Project',
-    cover: { src: 'assets/work/volterra/volterra-cover-16x9.svg', ratio: '16:9', alt: 'VOLTERRA concept ad, graphite headphones with an orange accent and the headline "The city, on mute."' },
+    cover: { src: 'assets/creatives/web/volterra-a.webp', full: 'assets/creatives/originals/volterra-a.png', ratio: '16:9', alt: 'VOLTERRA concept ad: black over-ear headphones on a dark background beside the headline "The city, on mute."' },
     previewVideo: null,
     identity: {
       palette: ['#121518', '#23272B', '#FF5A1F', '#F2F2F2'],
@@ -85,17 +86,17 @@ window.PROJECTS = [
     hypothesis: 'Showing the before/after contrast visually (busy frame to empty frame) will communicate noise cancelling even with sound off.',
     angle: 'Relief: the moment the noise stops.',
     hook: 'Open on a loud, crowded subway frame with on-screen text "Too loud?" in the first second.',
-    visualDirection: 'Graphite and black, hard light, concentric sound-ring motif that collapses to stillness. Captions on every shot for sound-off viewing.',
+    visualDirection: 'Graphite and black with one signal-orange accent, a clean product hero plus commuter lifestyle photography. Captions on every shot for sound-off viewing.',
     copy: {
       headline: 'The city, on mute.',
       primary: 'Trains, traffic, open offices. VOLTERRA adaptive noise cancelling turns them down so you can turn your focus up.',
       description: 'Wireless ANC headphones.',
     },
-    cta: 'Hear the difference',
+    cta: 'Explore VOLTERRA',
     variations: [
-      { name: 'Office angle', hook: 'Open-plan office? Not today.', ratio: '4:5', src: 'assets/work/volterra/volterra-v1-4x5.svg', alt: 'VOLTERRA 4:5 variation reading "Open-plan office? Not today."' },
-      { name: 'Battery angle', hook: 'All-day battery. No excuses.', ratio: '1:1', src: 'assets/work/volterra/volterra-v2-1x1.svg', alt: 'VOLTERRA square variation reading "All-day battery. No excuses."' },
-      { name: 'Story format', hook: 'Your commute, upgraded.', ratio: '9:16', src: 'assets/work/volterra/volterra-v3-9x16.svg', alt: 'VOLTERRA 9:16 story variation reading "Your commute, upgraded."' },
+      { name: 'Lifestyle angle', hook: 'Less noise. More you.', ratio: '4:5', src: 'assets/creatives/web/volterra-b.webp', full: 'assets/creatives/originals/volterra-b.png', alt: 'VOLTERRA 4:5 variation: a man wearing headphones looks up, reading "Less noise. More you."' },
+      { name: 'Feature callouts', hook: 'Designed around your day.', ratio: '1:1', src: 'assets/creatives/web/volterra-c.webp', full: 'assets/creatives/originals/volterra-c.png', alt: 'VOLTERRA square variation: the headphones with four feature callouts, reading "Designed around your day."' },
+      { name: 'Story format', hook: 'Find your quiet.', ratio: '9:16', src: 'assets/creatives/web/volterra-d.webp', full: 'assets/creatives/originals/volterra-d.png', alt: 'VOLTERRA 9:16 story variation: a commuter with headphones on a city street, reading "Find your quiet."' },
     ],
     storyboard: { src: 'assets/work/volterra/volterra-storyboard-16x9.svg', alt: 'Six-frame storyboard for a 15-second VOLTERRA video: subway noise, headphones on, silence, product turn, before/after, end card.' },
     abTests: [
@@ -115,7 +116,7 @@ window.PROJECTS = [
     objective: 'Generate first purchases through creator-style content on TikTok and Reels',
     concept: 'Honest early-morning motivation, filmed like a creator post rather than a polished campaign.',
     label: 'Self-Initiated Concept Project',
-    cover: { src: 'assets/work/forme/forme-cover-9x16.svg', ratio: '9:16', alt: 'FORME concept ad, a black training tee on a red diagonal tape with the headline "Built for the rep you almost skipped."' },
+    cover: { src: 'assets/creatives/web/forme-a.webp', full: 'assets/creatives/originals/forme-a.png', ratio: '9:16', alt: 'FORME concept ad: black-and-white photo of a woman training in a gym, with the headline "Built for the rep you almost skipped."' },
     previewVideo: null,
     identity: {
       palette: ['#D8D4CC', '#111111', '#E2231A', '#FFFFFF'],
@@ -131,17 +132,17 @@ window.PROJECTS = [
     hypothesis: 'A creator-style "fit check + squat test" will feel more trustworthy than a studio shoot and earn higher watch time.',
     angle: 'Relatable effort: the rep you almost skipped still counts.',
     hook: 'Creator to camera at 5:00 a.m.: "I almost didn\'t go today."',
-    visualDirection: 'Handheld phone footage, natural gym light, bold red tape graphic as the brand signature on end cards and statics.',
+    visualDirection: 'High-contrast black-and-white gym photography, one red accent, and condensed all-caps headlines. The video concept uses handheld phone footage in natural gym light.',
     copy: {
       headline: 'Built for the rep you almost skipped.',
       primary: 'Some mornings the hardest part is getting out the door. FORME training sets are squat-tested and sweat-wicking, so the only thing you think about is the next rep.',
       description: 'Training tee and leggings set.',
     },
-    cta: 'Shop the drop',
+    cta: 'Shop the Collection',
     variations: [
-      { name: 'Early-start hook', hook: '5 a.m. still counts.', ratio: '4:5', src: 'assets/work/forme/forme-v1-4x5.svg', alt: 'FORME 4:5 variation reading "5 a.m. still counts."' },
-      { name: 'UGC fit check', hook: 'Fit check: leg day.', ratio: '9:16', src: 'assets/work/forme/forme-v2-9x16.svg', alt: 'FORME 9:16 variation reading "Fit check: leg day."' },
-      { name: 'Square feed', hook: 'No mirror needed.', ratio: '1:1', src: 'assets/work/forme/forme-v3-1x1.svg', alt: 'FORME square variation reading "No mirror needed."' },
+      { name: 'Grit angle', hook: 'Show up anyway.', ratio: '4:5', src: 'assets/creatives/web/forme-b.webp', full: 'assets/creatives/originals/forme-b.png', alt: 'FORME 4:5 variation: black-and-white photo of an athlete mid pull-up, reading "Show up anyway."' },
+      { name: 'Movement angle', hook: 'Made to move.', ratio: '1:1', src: 'assets/creatives/web/forme-c.webp', full: 'assets/creatives/originals/forme-c.png', alt: 'FORME square variation: overhead shot of runners on a red track, reading "Made to move."' },
+      { name: 'Story format', hook: 'One more.', ratio: '9:16', src: 'assets/creatives/web/forme-d.webp', full: 'assets/creatives/originals/forme-d.png', alt: 'FORME 9:16 story variation: an athlete in low light with the red headline "One more."' },
     ],
     storyboard: { src: 'assets/work/forme/forme-storyboard-16x9.svg', alt: 'Six-frame storyboard for a 15-second FORME UGC-style video: 5 a.m. alarm, fit check, squat test, sweat moment, creator talk, end card.' },
     abTests: [
@@ -161,7 +162,7 @@ window.PROJECTS = [
     objective: 'Drive subscription sign-ups for a direct-to-consumer cold brew',
     concept: 'Café quality without the café line, framed around the mid-afternoon slump.',
     label: 'Self-Initiated Concept Project',
-    cover: { src: 'assets/work/brew/brew-cover-1x1.svg', ratio: '1:1', alt: 'BREW & CO. concept ad, an iced coffee cup with an orange straw and the headline "Your 3 p.m., sorted."' },
+    cover: { src: 'assets/creatives/web/brew-a.webp', full: 'assets/creatives/originals/brew-a.png', ratio: '1:1', alt: 'BREW & CO. concept ad: an iced latte beside a cream panel with the headline "Your 3 p.m., sorted."' },
     previewVideo: null,
     identity: {
       palette: ['#F1E4CC', '#5A3523', '#D9622B', '#2B1A12'],
@@ -177,21 +178,21 @@ window.PROJECTS = [
     hypothesis: 'Naming a specific time ("3 p.m.") will feel more personal than a generic taste claim.',
     angle: 'The afternoon slump, solved in ten seconds.',
     hook: '"Your 3 p.m., sorted." on a warm cream background with a tall iced cup.',
-    visualDirection: 'Warm cream and espresso tones, bright orange straw as the accent, clean product-forward layouts with a ground line.',
+    visualDirection: 'Warm cream and espresso tones with a copper accent, real iced-coffee photography, serif headlines and one product moment per ad.',
     copy: {
       headline: 'Your 3 p.m., sorted.',
       primary: 'Skip the café line. BREW & CO. small-batch cold brew is ready over ice in ten seconds, delivered weekly to your door.',
       description: 'Small-batch cold brew, weekly delivery.',
     },
-    cta: 'Order a 6-pack',
+    cta: 'Explore the Blend',
     variations: [
-      { name: 'Convenience hook', hook: 'Skip the café line.', ratio: '4:5', src: 'assets/work/brew/brew-v1-4x5.svg', alt: 'BREW & CO. 4:5 variation reading "Skip the café line."' },
-      { name: 'Ritual hook', hook: 'Pour. Ice. Sip.', ratio: '1:1', src: 'assets/work/brew/brew-v2-1x1.svg', alt: 'BREW & CO. square variation reading "Pour. Ice. Sip."' },
-      { name: 'POV story', hook: 'POV: the office coffee is gone.', ratio: '9:16', src: 'assets/work/brew/brew-v3-9x16.svg', alt: 'BREW & CO. 9:16 story variation reading "POV: the office coffee is gone."' },
+      { name: 'Ritual hook', hook: 'Pour. Ice. Enjoy.', ratio: '4:5', src: 'assets/creatives/web/brew-b.webp', full: 'assets/creatives/originals/brew-b.png', alt: 'BREW & CO. 4:5 variation: milk poured into an iced coffee, reading "Pour. Ice. Enjoy."' },
+      { name: 'Break angle', hook: 'A little break in every sip.', ratio: '1:1', src: 'assets/creatives/web/brew-c.webp', full: 'assets/creatives/originals/brew-c.png', alt: 'BREW & CO. square variation: an iced coffee in striped window light, reading "A little break in every sip."' },
+      { name: 'Creator-style story', hook: 'My afternoon coffee ritual.', ratio: '9:16', src: 'assets/creatives/web/brew-d.webp', full: 'assets/creatives/originals/brew-d.png', alt: 'BREW & CO. 9:16 creator-style story concept: coffee poured over ice with the caption "My afternoon coffee ritual."' },
     ],
     storyboard: null,
     abTests: [
-      { variable: 'Headline', a: 'Time-based ("Your 3 p.m., sorted.")', b: 'Convenience ("Skip the café line.")', measure: 'CTR and cost per subscription start' },
+      { variable: 'Headline', a: 'Time-based ("Your 3 p.m., sorted.")', b: 'Ritual ("Pour. Ice. Enjoy.")', measure: 'CTR and cost per subscription start' },
       { variable: 'Offer framing', a: '6-pack', b: 'Weekly subscription', measure: 'Conversion rate on landing page' },
     ],
     intendedMetrics: ['CTR', 'Cost per subscription start', 'Landing-page conversion rate', 'Comment and share volume on POV variant'],
@@ -207,7 +208,7 @@ window.PROJECTS = [
     objective: 'Build premium brand perception ahead of the gifting season',
     concept: 'A black-and-gold mood piece where the scent outlasts the wearer in the room.',
     label: 'Self-Initiated Concept Project',
-    cover: { src: 'assets/work/noire/noire-cover-9x16.svg', ratio: '9:16', alt: 'NOIRÉ concept ad, a black faceted fragrance bottle with a gold cap and the italic headline "Leave before your scent does."' },
+    cover: { src: 'assets/creatives/web/noire-a.webp', full: 'assets/creatives/originals/noire-a.png', ratio: '9:16', alt: 'NOIRÉ concept ad: a warmly lit profile and an amber fragrance bottle under the italic headline "Leave before your scent does."' },
     previewVideo: null,
     identity: {
       palette: ['#0B0A08', '#141210', '#C8A25A', '#F1E7D0'],
@@ -215,25 +216,25 @@ window.PROJECTS = [
       voice: 'Quiet, confident, few words',
     },
     brief: 'Position NOIRÉ as an evening fragrance for men aged 28–45. Feel premium without heavy discounting.',
-    overview: 'An AI-assisted product visual direction with a cinematic video storyboard and three static executions for gifting.',
-    brandIntro: 'NOIRÉ is a fictional men\'s fragrance: black glass, gold detailing, notes of oud, black pepper and amber.',
+    overview: 'A product-led visual direction with a cinematic video storyboard and four static executions for gifting.',
+    brandIntro: 'NOIRÉ is a fictional men\'s fragrance: amber glass, a black cap, gold detailing, and notes of amber, smoke and warm woods.',
     challenge: 'Fragrance cannot be smelled through a screen. The hypothetical challenge is to communicate presence and lasting power visually.',
     targetCustomer: 'Men aged 28–45 and gift buyers in the US, UK and Australia who shop premium grooming online.',
     painPoints: ['Scents that fade within hours', 'Hard to choose a fragrance online', 'Gifts that feel generic'],
     hypothesis: 'A mood-led, minimal-copy ad will lift brand recall more than a feature list, especially with gift buyers.',
     angle: 'Presence: the impression that stays after you leave.',
     hook: 'A single gold line drawing across a black frame, then the bottle cap lifts.',
-    visualDirection: 'Near-black with thin gold rules, macro detail of the cap and facets, slow motion. AI-assisted product renders, checked and refined by hand before use.',
+    visualDirection: 'Near-black with thin gold rules, warm low-key light and an italic serif. The bottle is a stock photo cut out from its background and placed in each layout.',
     copy: {
       headline: 'Leave before your scent does.',
-      primary: 'Oud, black pepper and amber, made for the evening. NOIRÉ Eau de Parfum is the quiet signature people remember after you have gone.',
+      primary: 'Amber, smoke and warm woods, made for the evening. NOIRÉ Eau de Parfum is the quiet signature people remember after you have gone.',
       description: 'Eau de Parfum, 100 ml.',
     },
     cta: 'Discover NOIRÉ',
     variations: [
-      { name: 'Confidence angle', hook: 'Quiet confidence.', ratio: '4:5', src: 'assets/work/noire/noire-v1-4x5.svg', alt: 'NOIRÉ 4:5 variation reading "Quiet confidence."' },
-      { name: 'Gifting angle', hook: 'Black. Gold. You.', ratio: '1:1', src: 'assets/work/noire/noire-v2-1x1.svg', alt: 'NOIRÉ square variation reading "Black. Gold. You."' },
-      { name: 'Story format', hook: 'After dark, after you.', ratio: '9:16', src: 'assets/work/noire/noire-v3-9x16.svg', alt: 'NOIRÉ 9:16 story variation reading "After dark, after you."' },
+      { name: 'Product hero', hook: 'An impression without a word.', ratio: '4:5', src: 'assets/creatives/web/noire-b.webp', full: 'assets/creatives/originals/noire-b.png', alt: 'NOIRÉ 4:5 variation: the amber bottle centred on black inside a dark-gold circle, reading "An impression without a word."' },
+      { name: 'Texture angle', hook: 'The art of presence.', ratio: '1:1', src: 'assets/creatives/web/noire-c.webp', full: 'assets/creatives/originals/noire-c.png', alt: 'NOIRÉ square variation: the bottle on a gold textured background beside a dark panel, reading "The art of presence."' },
+      { name: 'Mood story', hook: 'After dark.', ratio: '9:16', src: 'assets/creatives/web/noire-d.webp', full: 'assets/creatives/originals/noire-d.png', alt: 'NOIRÉ 9:16 story variation: a portrait in low warm light, reading "After dark."' },
     ],
     storyboard: { src: 'assets/work/noire/noire-storyboard-16x9.svg', alt: 'Six-frame storyboard for a 15-second NOIRÉ video: gold line, cap macro, hallway silhouette, ingredients, door closing, end card.' },
     abTests: [
@@ -241,7 +242,7 @@ window.PROJECTS = [
       { variable: 'Audience framing', a: 'Self-purchase', b: 'Gift for him', measure: 'Cost per add-to-cart' },
     ],
     intendedMetrics: ['ThruPlay rate', 'Brand recall lift (platform survey)', 'CTR', 'Add-to-cart rate during gifting window'],
-    deliverables: ['Creative brief', 'AI product-image prompt set', '15-second cinematic storyboard', '1 cover static (9:16)', '3 variations', 'A/B test plan'],
+    deliverables: ['Creative brief', 'Product cut-out and lighting direction', '15-second cinematic storyboard', '1 cover static (9:16)', '3 variations', 'A/B test plan'],
   },
   {
     id: 'flowstate',
@@ -253,10 +254,10 @@ window.PROJECTS = [
     objective: 'Drive free-trial sign-ups from overwhelmed knowledge workers',
     concept: 'Messy tabs to one calm screen: the product UI is the hero.',
     label: 'Self-Initiated Concept Project',
-    cover: { src: 'assets/work/flowstate/flowstate-cover-16x9.svg', ratio: '16:9', alt: 'FLOWSTATE concept ad, an app window with a task list and focus timer beside the headline "Your to-do list, finally on your side."' },
+    cover: { src: 'assets/creatives/web/flowstate-a.webp', full: 'assets/creatives/originals/flowstate-a.png', ratio: '16:9', alt: 'FLOWSTATE concept ad: a task-planner app window with a focus timer beside the headline "Plan less. Finish more."' },
     previewVideo: null,
     identity: {
-      palette: ['#EDEFE8', '#101412', '#1F8A5B', '#FFFFFF'],
+      palette: ['#F1F4FA', '#0F1E3D', '#2F6BFF', '#FFFFFF'],
       type: 'Clean heavy grotesk with UI-style body text',
       voice: 'Calm, helpful, slightly witty',
     },
@@ -268,24 +269,24 @@ window.PROJECTS = [
     painPoints: ['Tasks spread across email, chat and notes', 'Calendars full of meetings, no time to do the work', 'Too many tools, none of them used consistently'],
     hypothesis: 'Problem-aware audiences respond to chaos-to-calm visuals; solution-aware audiences respond to the auto-scheduling feature.',
     angle: 'Calm control: your week in one screen.',
-    hook: '"12 tabs. 3 apps. 0 focus." over a screen-recording of a cluttered browser.',
-    visualDirection: 'Light sage-grey canvas, real-looking product UI, one green accent for completed states. Screen recordings with large captions.',
+    hook: '"Too many tabs. One clear plan." over a grid of open tabs that collapses into one list.',
+    visualDirection: 'Cool grey-blue canvas, navy type and one bright blue accent, with a fictional product UI built from simple shapes. The video concept uses screen recordings with large captions.',
     copy: {
       headline: 'Plan less. Finish more.',
       primary: 'Flowstate pulls your tasks into one list and schedules focus blocks around your meetings, so the plan makes itself and you get to the work.',
       description: 'Try Flowstate free for 14 days.',
     },
-    cta: 'Start free trial',
+    cta: 'Explore FLOWSTATE',
     variations: [
-      { name: 'Problem-aware', hook: '12 tabs. 3 apps. 0 focus.', ratio: '1:1', src: 'assets/work/flowstate/flowstate-v1-1x1.svg', alt: 'FLOWSTATE square variation reading "12 tabs. 3 apps. 0 focus."' },
-      { name: 'Solution-aware', hook: 'Plan less. Finish more.', ratio: '4:5', src: 'assets/work/flowstate/flowstate-v2-4x5.svg', alt: 'FLOWSTATE 4:5 variation reading "Plan less. Finish more."' },
-      { name: 'Story format', hook: 'Monday without the dread.', ratio: '9:16', src: 'assets/work/flowstate/flowstate-v3-9x16.svg', alt: 'FLOWSTATE 9:16 story variation reading "Monday without the dread."' },
+      { name: 'Problem-aware', hook: 'Too many tabs. One clear plan.', ratio: '4:5', src: 'assets/creatives/web/flowstate-b.webp', full: 'assets/creatives/originals/flowstate-b.png', alt: 'FLOWSTATE 4:5 variation: rows of browser tabs above a "Today\'s plan" card, reading "Too many tabs. One clear plan."' },
+      { name: 'Focus angle', hook: 'One task at a time.', ratio: '1:1', src: 'assets/creatives/web/flowstate-c.webp', full: 'assets/creatives/originals/flowstate-c.png', alt: 'FLOWSTATE square variation: a focus-timer card on navy, reading "One task at a time."' },
+      { name: 'Story format', hook: 'Your day, in focus.', ratio: '9:16', src: 'assets/creatives/web/flowstate-d.webp', full: 'assets/creatives/originals/flowstate-d.png', alt: 'FLOWSTATE 9:16 story variation: a phone showing a day timeline with a focus block, reading "Your day, in focus."' },
     ],
     storyboard: { src: 'assets/work/flowstate/flowstate-storyboard-16x9.svg', alt: 'Six-frame storyboard for a 15-second FLOWSTATE screen-recording video: cluttered tabs, one list, auto-schedule, focus timer, Friday done, end card.' },
     abTests: [
       { variable: 'Awareness angle', a: 'Problem-aware chaos hook', b: 'Feature-led auto-schedule hook', measure: 'Cost per trial start by audience' },
       { variable: 'Visual', a: 'Static UI mock', b: 'Screen-recording video', measure: 'CTR and trial-start rate' },
-      { variable: 'CTA', a: 'Start free trial', b: 'See your week in Flowstate', measure: 'Landing-page conversion rate' },
+      { variable: 'CTA', a: 'Explore FLOWSTATE', b: 'Start free trial', measure: 'Landing-page conversion rate' },
     ],
     intendedMetrics: ['Cost per trial start', 'Trial-to-paid rate (from the client\'s data)', 'CTR by awareness angle', 'Video hold rate'],
     deliverables: ['Creative strategy document (angles, audiences, testing roadmap)', '15-second screen-recording storyboard', '1 cover static (16:9)', '3 variations', 'A/B test plan'],
