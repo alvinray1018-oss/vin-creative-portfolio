@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="VOLTERRA video storyboard, six frames. Not a produced video.">
+  <rect width="1920" height="1080" fill="#151515"/>
+  <text x="60" y="96" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#F5F5F0">VOLTERRA, 15-second video storyboard</text>
+  <text x="60" y="140" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="24" fill="#A3A3A3">Planning frames for a 9:16 video. This is a storyboard, not a produced video. * claims to be confirmed by the brand.</text>
+  <g>
+      <rect x="60" y="190" width="270" height="480" rx="14" fill="#121518" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(165 487.6) rotate(-8) scale(0.405)">
+    <ellipse cx="0" cy="235" rx="230" ry="24" fill="#000" opacity=".45"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#2b3035" stroke-width="44" stroke-linecap="round"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="40 900" stroke-dashoffset="-360"/>
+    <rect x="-262" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="134" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="-246" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <rect x="150" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <circle cx="-198" cy="105" r="16" fill="#FF5A1F"/>
+    <circle cx="198" cy="105" r="16" fill="#FF5A1F"/></g>
+      <text x="195" y="300" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#F2F2F2">Too loud?</text>
+      <text x="78" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F2F2F2">01</text>
+      <text x="60" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Hook 0–2s: train</text><text x="60" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">screech, subway crowd,</text><text x="60" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">harsh audio</text>
+    </g><g>
+      <rect x="366" y="190" width="270" height="480" rx="14" fill="#121518" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(501 454) rotate(0) scale(0.5625)">
+    <ellipse cx="0" cy="235" rx="230" ry="24" fill="#000" opacity=".45"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#2b3035" stroke-width="44" stroke-linecap="round"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="40 900" stroke-dashoffset="-360"/>
+    <rect x="-262" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="134" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="-246" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <rect x="150" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <circle cx="-198" cy="105" r="16" fill="#FF5A1F"/>
+    <circle cx="198" cy="105" r="16" fill="#FF5A1F"/></g>
+      
+      <text x="384" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F2F2F2">02</text>
+      <text x="366" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Hands slip headphones</text><text x="366" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">on. Hard audio cut to</text><text x="366" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">silence</text>
+    </g><g>
+      <rect x="672" y="190" width="270" height="480" rx="14" fill="#121518" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(807 430) rotate(6) scale(0.315)">
+    <ellipse cx="0" cy="235" rx="230" ry="24" fill="#000" opacity=".45"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#2b3035" stroke-width="44" stroke-linecap="round"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="40 900" stroke-dashoffset="-360"/>
+    <rect x="-262" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="134" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="-246" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <rect x="150" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <circle cx="-198" cy="105" r="16" fill="#FF5A1F"/>
+    <circle cx="198" cy="105" r="16" fill="#FF5A1F"/></g>
+      <text x="807" y="300" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#F2F2F2">VOLTERRA</text>
+      <text x="690" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F2F2F2">03</text>
+      <text x="672" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Product hero turn,</text><text x="672" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">orange accent ring</text><text x="672" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">catches light</text>
+    </g><g>
+      <rect x="978" y="190" width="270" height="480" rx="14" fill="#121518" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(1133 478) rotate(0) scale(0.45)">
+    <ellipse cx="0" cy="235" rx="230" ry="24" fill="#000" opacity=".45"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#2b3035" stroke-width="44" stroke-linecap="round"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="40 900" stroke-dashoffset="-360"/>
+    <rect x="-262" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="134" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="-246" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <rect x="150" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <circle cx="-198" cy="105" r="16" fill="#FF5A1F"/>
+    <circle cx="198" cy="105" r="16" fill="#FF5A1F"/></g>
+      <text x="1113" y="300" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#F2F2F2">Before / after</text>
+      <text x="996" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F2F2F2">04</text>
+      <text x="978" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Before/after split:</text><text x="978" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">noisy office vs calm</text><text x="978" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">desk</text>
+    </g><g>
+      <rect x="1284" y="190" width="270" height="480" rx="14" fill="#121518" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(1419 468.4) rotate(-4) scale(0.36000000000000004)">
+    <ellipse cx="0" cy="235" rx="230" ry="24" fill="#000" opacity=".45"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#2b3035" stroke-width="44" stroke-linecap="round"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="40 900" stroke-dashoffset="-360"/>
+    <rect x="-262" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="134" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="-246" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <rect x="150" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <circle cx="-198" cy="105" r="16" fill="#FF5A1F"/>
+    <circle cx="198" cy="105" r="16" fill="#FF5A1F"/></g>
+      <text x="1419" y="300" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#F2F2F2">Adaptive ANC</text>
+      <text x="1302" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F2F2F2">05</text>
+      <text x="1284" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Benefit supers:</text><text x="1284" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">adaptive ANC, all-day</text><text x="1284" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">battery*</text>
+    </g><g>
+      <rect x="1590" y="190" width="270" height="480" rx="14" fill="#121518" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(1725 506.8) rotate(0) scale(0.27)">
+    <ellipse cx="0" cy="235" rx="230" ry="24" fill="#000" opacity=".45"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#2b3035" stroke-width="44" stroke-linecap="round"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="40 900" stroke-dashoffset="-360"/>
+    <rect x="-262" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="134" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="-246" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <rect x="150" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <circle cx="-198" cy="105" r="16" fill="#FF5A1F"/>
+    <circle cx="198" cy="105" r="16" fill="#FF5A1F"/></g>
+      <text x="1725" y="300" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#F2F2F2">The city, on</text><text x="1725" y="334" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="30" fill="#F2F2F2">mute.</text>
+      <text x="1608" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F2F2F2">06</text>
+      <text x="1590" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">End card: The city, on</text><text x="1590" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">mute. CTA Hear the</text><text x="1590" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">difference</text>
+    </g>
+</svg>

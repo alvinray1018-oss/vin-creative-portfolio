@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Asset contact sheet</title>
+<style>body{background:#333;margin:0;display:flex;flex-wrap:wrap;gap:8px;padding:8px}img{height:300px;background:#fff}</style>
+<script>
+const f={aurelle:['cover-4x5','v1-4x5','v2-1x1','v3-9x16'],volterra:['cover-16x9','v1-4x5','v2-1x1','v3-9x16','storyboard-16x9'],forme:['cover-9x16','v1-4x5','v2-9x16','v3-1x1','storyboard-16x9'],brew:['cover-1x1','v1-4x5','v2-1x1','v3-9x16'],noire:['cover-9x16','v1-4x5','v2-1x1','v3-9x16','storyboard-16x9'],flowstate:['cover-16x9','v1-1x1','v2-4x5','v3-9x16','storyboard-16x9']};
+for(const k in f)for(const n of f[k])document.write(`<img src="../assets/work/${k}/${k}-${n}.svg" title="${k}-${n}">`);
+</script>

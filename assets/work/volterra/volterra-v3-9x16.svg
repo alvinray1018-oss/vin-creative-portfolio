@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="VOLTERRA concept ad: Your commute, upgraded.">
+  <rect width="1080" height="1920" fill="#121518"/>
+  <circle cx="712.8000000000001" cy="1152" r="118.8" fill="none" stroke="#fff" stroke-opacity="0.085" stroke-width="2"/><circle cx="712.8000000000001" cy="1152" r="237.6" fill="none" stroke="#fff" stroke-opacity="0.07" stroke-width="2"/><circle cx="712.8000000000001" cy="1152" r="356.4" fill="none" stroke="#fff" stroke-opacity="0.05500000000000001" stroke-width="2"/><circle cx="712.8000000000001" cy="1152" r="475.2" fill="none" stroke="#fff" stroke-opacity="0.04000000000000001" stroke-width="2"/><circle cx="712.8000000000001" cy="1152" r="594" fill="none" stroke="#fff" stroke-opacity="0.02500000000000001" stroke-width="2"/>
+  <g transform="translate(604.8 1267.0) scale(1.421)">
+    <ellipse cx="0" cy="235" rx="230" ry="24" fill="#000" opacity=".45"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#2b3035" stroke-width="44" stroke-linecap="round"/>
+    <path d="M-190 40 C-200 -260 200 -260 190 40" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round" stroke-dasharray="40 900" stroke-dashoffset="-360"/>
+    <rect x="-262" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="134" y="0" width="128" height="210" rx="56" fill="#23272b"/>
+    <rect x="-246" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <rect x="150" y="16" width="96" height="178" rx="44" fill="#30363b"/>
+    <circle cx="-198" cy="105" r="16" fill="#FF5A1F"/>
+    <circle cx="198" cy="105" r="16" fill="#FF5A1F"/></g>
+  <text x="81" y="115" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="36" letter-spacing="3" fill="#F2F2F2" font-weight="900">VOLTERRA</text><text x="999" y="111" text-anchor="end" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F2F2F2" opacity=".6">Concept ad, fictional brand</text><text x="81" y="321" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="150"  letter-spacing="-2" fill="#F2F2F2">Your</text><text x="81" y="471" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="150"  letter-spacing="-2" fill="#F2F2F2">commute,</text><text x="81" y="621" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="150"  letter-spacing="-2" fill="#F2F2F2">upgraded.</text><text x="81" y="706.5" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="45" fill="#F2F2F2" opacity=".85">Swipe to hear the before and after.</text><rect x="81" y="1755.8" width="441.6" height="83.2" rx="41.6" fill="#FF5A1F"/>
+    <text x="301.8" y="1809.048" text-anchor="middle" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-weight="700" font-size="32" fill="#121518">Hear the difference</text>
+</svg>

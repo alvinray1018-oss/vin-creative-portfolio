@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="NOIRÉ video storyboard, six frames. Not a produced video.">
+  <rect width="1920" height="1080" fill="#151515"/>
+  <text x="60" y="96" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="44" fill="#F5F5F0">NOIRÉ, 15-second video storyboard</text>
+  <text x="60" y="140" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="24" fill="#A3A3A3">Planning frames for a 9:16 video. This is a storyboard, not a produced video. * claims to be confirmed by the brand.</text>
+  <g>
+      <rect x="60" y="190" width="270" height="480" rx="14" fill="#0B0A08" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(165 487.6) rotate(-8) scale(0.405)">
+    <ellipse cx="0" cy="238" rx="190" ry="18" fill="#C8A25A" opacity=".18"/>
+    <rect x="-44" y="-260" width="88" height="96" rx="6" fill="#C8A25A"/>
+    <rect x="-44" y="-260" width="20" height="96" fill="#fff" opacity=".22"/>
+    <rect x="-24" y="-170" width="48" height="30" fill="#8a6c34"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="#141210"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="none" stroke="#C8A25A" stroke-width="3"/>
+    <path d="M-140 -120 L-120 -120 L-120 216 L-140 216 Z" fill="#fff" opacity=".07"/>
+    <text x="0" y="40" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="48" letter-spacing="10" fill="#C8A25A">NOIRÉ</text>
+    <line x1="-70" y1="70" x2="70" y2="70" stroke="#C8A25A" stroke-width="2"/>
+    <text x="0" y="108" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="22" fill="#F1E7D0">Eau de Parfum</text></g>
+      
+      <text x="78" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F1E7D0">01</text>
+      <text x="60" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Hook 0–2s: black</text><text x="60" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">frame, a single gold</text><text x="60" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">line draws</text>
+    </g><g>
+      <rect x="366" y="190" width="270" height="480" rx="14" fill="#0B0A08" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(501 454) rotate(0) scale(0.5625)">
+    <ellipse cx="0" cy="238" rx="190" ry="18" fill="#C8A25A" opacity=".18"/>
+    <rect x="-44" y="-260" width="88" height="96" rx="6" fill="#C8A25A"/>
+    <rect x="-44" y="-260" width="20" height="96" fill="#fff" opacity=".22"/>
+    <rect x="-24" y="-170" width="48" height="30" fill="#8a6c34"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="#141210"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="none" stroke="#C8A25A" stroke-width="3"/>
+    <path d="M-140 -120 L-120 -120 L-120 216 L-140 216 Z" fill="#fff" opacity=".07"/>
+    <text x="0" y="40" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="48" letter-spacing="10" fill="#C8A25A">NOIRÉ</text>
+    <line x1="-70" y1="70" x2="70" y2="70" stroke="#C8A25A" stroke-width="2"/>
+    <text x="0" y="108" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="22" fill="#F1E7D0">Eau de Parfum</text></g>
+      <text x="501" y="300" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">NOIRÉ</text>
+      <text x="384" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F1E7D0">02</text>
+      <text x="366" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Macro: gold cap lifts,</text><text x="366" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">mist in slow motion</text>
+    </g><g>
+      <rect x="672" y="190" width="270" height="480" rx="14" fill="#0B0A08" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(807 430) rotate(6) scale(0.315)">
+    <ellipse cx="0" cy="238" rx="190" ry="18" fill="#C8A25A" opacity=".18"/>
+    <rect x="-44" y="-260" width="88" height="96" rx="6" fill="#C8A25A"/>
+    <rect x="-44" y="-260" width="20" height="96" fill="#fff" opacity=".22"/>
+    <rect x="-24" y="-170" width="48" height="30" fill="#8a6c34"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="#141210"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="none" stroke="#C8A25A" stroke-width="3"/>
+    <path d="M-140 -120 L-120 -120 L-120 216 L-140 216 Z" fill="#fff" opacity=".07"/>
+    <text x="0" y="40" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="48" letter-spacing="10" fill="#C8A25A">NOIRÉ</text>
+    <line x1="-70" y1="70" x2="70" y2="70" stroke="#C8A25A" stroke-width="2"/>
+    <text x="0" y="108" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="22" fill="#F1E7D0">Eau de Parfum</text></g>
+      
+      <text x="690" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F1E7D0">03</text>
+      <text x="672" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Silhouette walks</text><text x="672" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">through a dim hallway</text>
+    </g><g>
+      <rect x="978" y="190" width="270" height="480" rx="14" fill="#0B0A08" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(1133 478) rotate(0) scale(0.45)">
+    <ellipse cx="0" cy="238" rx="190" ry="18" fill="#C8A25A" opacity=".18"/>
+    <rect x="-44" y="-260" width="88" height="96" rx="6" fill="#C8A25A"/>
+    <rect x="-44" y="-260" width="20" height="96" fill="#fff" opacity=".22"/>
+    <rect x="-24" y="-170" width="48" height="30" fill="#8a6c34"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="#141210"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="none" stroke="#C8A25A" stroke-width="3"/>
+    <path d="M-140 -120 L-120 -120 L-120 216 L-140 216 Z" fill="#fff" opacity=".07"/>
+    <text x="0" y="40" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="48" letter-spacing="10" fill="#C8A25A">NOIRÉ</text>
+    <line x1="-70" y1="70" x2="70" y2="70" stroke="#C8A25A" stroke-width="2"/>
+    <text x="0" y="108" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="22" fill="#F1E7D0">Eau de Parfum</text></g>
+      <text x="1113" y="300" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">Oud. Pepper.</text><text x="1113" y="334" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">Amber.</text>
+      <text x="996" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F1E7D0">04</text>
+      <text x="978" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Ingredient cut:</text><text x="978" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">pepper, oud wood,</text><text x="978" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">amber resin</text>
+    </g><g>
+      <rect x="1284" y="190" width="270" height="480" rx="14" fill="#0B0A08" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(1419 468.4) rotate(-4) scale(0.36000000000000004)">
+    <ellipse cx="0" cy="238" rx="190" ry="18" fill="#C8A25A" opacity=".18"/>
+    <rect x="-44" y="-260" width="88" height="96" rx="6" fill="#C8A25A"/>
+    <rect x="-44" y="-260" width="20" height="96" fill="#fff" opacity=".22"/>
+    <rect x="-24" y="-170" width="48" height="30" fill="#8a6c34"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="#141210"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="none" stroke="#C8A25A" stroke-width="3"/>
+    <path d="M-140 -120 L-120 -120 L-120 216 L-140 216 Z" fill="#fff" opacity=".07"/>
+    <text x="0" y="40" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="48" letter-spacing="10" fill="#C8A25A">NOIRÉ</text>
+    <line x1="-70" y1="70" x2="70" y2="70" stroke="#C8A25A" stroke-width="2"/>
+    <text x="0" y="108" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="22" fill="#F1E7D0">Eau de Parfum</text></g>
+      
+      <text x="1302" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F1E7D0">05</text>
+      <text x="1284" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Door closes, the scent</text><text x="1284" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">"stays" as a gold</text><text x="1284" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">trail</text>
+    </g><g>
+      <rect x="1590" y="190" width="270" height="480" rx="14" fill="#0B0A08" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
+      <g transform="translate(1725 506.8) rotate(0) scale(0.27)">
+    <ellipse cx="0" cy="238" rx="190" ry="18" fill="#C8A25A" opacity=".18"/>
+    <rect x="-44" y="-260" width="88" height="96" rx="6" fill="#C8A25A"/>
+    <rect x="-44" y="-260" width="20" height="96" fill="#fff" opacity=".22"/>
+    <rect x="-24" y="-170" width="48" height="30" fill="#8a6c34"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="#141210"/>
+    <path d="M-150 -140 L150 -140 L170 -110 L170 210 L150 236 L-150 236 L-170 210 L-170 -110 Z" fill="none" stroke="#C8A25A" stroke-width="3"/>
+    <path d="M-140 -120 L-120 -120 L-120 216 L-140 216 Z" fill="#fff" opacity=".07"/>
+    <text x="0" y="40" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="48" letter-spacing="10" fill="#C8A25A">NOIRÉ</text>
+    <line x1="-70" y1="70" x2="70" y2="70" stroke="#C8A25A" stroke-width="2"/>
+    <text x="0" y="108" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="22" fill="#F1E7D0">Eau de Parfum</text></g>
+      <text x="1725" y="300" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">Leave before</text><text x="1725" y="334" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">your scent</text><text x="1725" y="368" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">does.</text>
+      <text x="1608" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F1E7D0">06</text>
+      <text x="1590" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">End card: Leave before</text><text x="1590" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">your scent does</text>
+    </g>
+</svg>
