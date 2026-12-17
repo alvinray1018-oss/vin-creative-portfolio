@@ -37,6 +37,14 @@ window.SITE = {
     { label: 'VA portfolio', url: 'https://alvinray1018-oss.github.io/alvin-portfolio/' },
   ],
 
+  // Downloadable portfolio PDF. The button in the contact section only appears when src is set
+  // AND the file loads. Set to null to hide it. Never link a Canva edit URL here.
+  portfolioPdf: {
+    src: 'assets/portfolio/vin-creative-portfolio.pdf',
+    filename: 'ViN-Creative-Portfolio-Alvin-Ray-Davis.pdf',
+    note: '12 pages, about 1.2 MB. Concept campaigns for fictional brands.',
+  },
+
   // Showreel. Set src to a real video file (e.g. "assets/video/showreel.mp4") to show a player
   // above the storyboards. While it is null, only the storyboards show, clearly labelled.
   showreel: { src: null, poster: null },

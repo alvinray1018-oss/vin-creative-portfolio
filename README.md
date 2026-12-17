@@ -50,6 +50,7 @@ tools/og-image.html     source for the link-preview image
 | Edit FAQ or services | `js/data/site.js` |
 | Edit a project's text | `js/data/projects.js` |
 | Add a new project | Copy one object in `js/data/projects.js`, give it a new `id`, export the ads from Canva, save WebP files in `assets/creatives/web/` and PNG files in `assets/creatives/originals/`, and set `src` and `full` on the cover and each variation. The card, filter counts and case study appear automatically. |
+| Update the portfolio PDF | Edit the deck in Canva, export PDF, compress it (target under 2 MB), and save it over `assets/portfolio/vin-creative-portfolio.pdf`. The Download Portfolio button in the contact section shows only while `SITE.portfolioPdf.src` is set and the file loads. Set `portfolioPdf: null` to hide it. Never put a Canva edit link on the site. |
 | Replace my photo | Save a new square image as `assets/portrait/alvin-portrait.webp` (same name). A transparent cutout looks best on the lime background. |
 
 ### Receiving form messages directly
@@ -66,9 +67,17 @@ The access key is public by design: it can only send messages to you. Formspree 
 "Create something like this for my brand" in a case study fills in the service and the campaign name, so you know which project the inquiry is about.
 
 ### Adding a real video
-1. Save the file as `assets/video/<name>.mp4` (H.264, under ~8 MB, muted-friendly with captions).
-2. Showreel: set `showreel: { src: 'assets/video/showreel.mp4', poster: 'assets/work/...' }` in `site.js`. A real player with controls replaces the storyboards.
-3. Hover preview on a gallery card: set `previewVideo: 'assets/video/<name>.mp4'` on that project. Previews only appear when a file is set.
+Only add finished video ads you actually made. Nothing video-related appears on the site until a file is listed.
+1. Export each video as MP4 (H.264 + AAC, under ~8 MB) and, if you can, a WebM copy. Keep 9:16 for Reels/TikTok and 16:9 for YouTube.
+2. Save a poster frame as WebP and a captions file as WebVTT (`.vtt`), all in `assets/video/`.
+3. In `js/data/projects.js`, fill that project's `videos` list:
+   ```js
+   videos: [{ title: 'FORME 15-second UGC ad', ratio: '9:16', length: '15 seconds',
+              sources: ['assets/video/forme-916.webm', 'assets/video/forme-916.mp4'],
+              poster: 'assets/video/forme-916.webp', captions: 'assets/video/forme-916.vtt' }],
+   ```
+   The case study then shows a player with controls, captions and full screen (it plays inline on phones), and the gallery card plays a muted preview on mouse hover. If a file path is wrong, that player hides itself instead of showing an error. The storyboard stays.
+4. Showreel: set `showreel: { src: 'assets/video/showreel.mp4', poster: '...' }` in `site.js`. A real player replaces the storyboards intro.
 
 ## Ad creatives
 

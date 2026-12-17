@@ -14,7 +14,12 @@
     frame (1-6) is the panel number in the storyboard SVG.
   - cover.ratio / variations[].ratio: "9:16", "4:5", "1:1" or "16:9".
   - full: optional full-resolution file opened by the full-screen viewer.
-  - previewVideo: path to a real .mp4/.webm, or null. Hover previews only appear when a file is set.
+  - videos: real produced video ads only. Leave it [] until the files exist; nothing video-related shows while it is empty.
+    Each item: { title, ratio: '9:16' or '16:9', length: '15 seconds',
+                 sources: ['assets/video/<id>-916.webm', 'assets/video/<id>-916.mp4'],  (WebM first, MP4 as the fallback)
+                 poster: 'assets/video/<id>-916.webp', captions: 'assets/video/<id>-916.vtt' }
+    The first video also plays as a muted hover preview on the gallery card (mouse devices only, not with reduced motion).
+    If a file is missing, its player is hidden automatically. The storyboard stays in the case study.
   - storyboard: a planning board for a video concept. Not a produced video.
   - Everything here is a self-initiated concept. Do NOT add performance numbers
     unless they come from a real campaign you can show.
@@ -32,7 +37,7 @@ window.PROJECTS = [
     label: 'Self-Initiated Concept Project',
     cover: { src: 'assets/creatives/web/aurelle-a.webp', full: 'assets/creatives/originals/aurelle-a.png', ratio: '4:5', alt: 'AURELLE concept ad: a blush serum bottle with a gold dropper on warm stone under the headline "Calm skin before coffee."' },
     hero: { src: 'assets/creatives/web/aurelle-a.webp', alt: 'AURELLE concept ad: blush serum bottle on warm stone, headline "Calm skin before coffee."' },
-    previewVideo: null,
+    videos: [],
     identity: {
       palette: ['#EBD9D0', '#C98F76', '#8E3B2E', '#3A1F1C'],
       type: 'Heavy grotesk headlines, plain sans body',
@@ -44,7 +49,7 @@ window.PROJECTS = [
     challenge: 'Skincare feeds are crowded with near-identical "glow" ads. The hypothetical challenge is to look calm and credible while still stopping the scroll in under two seconds.',
     targetCustomer: 'Working women and men aged 25–40 in the US, UK and Australia with dry or sensitive skin and a 5-minute morning.',
     painPoints: ['Skin feels tight and dry by mid-morning', 'Ten-step routines feel like a chore', 'Fear of products that sting or break out sensitive skin'],
-    hypothesis: 'A specific, time-based pain point ("by 10 a.m.") will earn more thumb-stops than a generic beauty promise.',
+    hypothesis: 'A specific, time-based pain point ("by 10 a.m.") will earn a higher link click-through rate than a generic beauty promise.',
     angle: 'Routine simplicity: one dependable step that fits before the first coffee.',
     hook: '"Calm skin before coffee." over a warm, sunlit product shot.',
     visualDirection: 'Warm stone and blush tones, natural morning light, the bottle as the hero with generous negative space, and a quiet serif headline. The cover and first variation use product photos generated with Canva AI; the other two use stock photography. No before/after skin claims.',
@@ -71,7 +76,7 @@ window.PROJECTS = [
         pain: 'Rushed mornings leave no time to look after their skin, and it shows by mid-morning.',
         hook: 'Your skin deserves a slower morning.',
         rationale: 'Warm light, a close crop on the dropper and an italic phrase sell a feeling before a feature. The ad gives permission to slow down instead of listing ingredients.',
-        metric: 'Thumb-stop rate (3-second views ÷ impressions), with saves as a secondary signal.',
+        metric: 'Link click-through rate (link clicks ÷ impressions) and cost per add-to-cart, with saves as a secondary resonance signal. This is a static image, so video view metrics do not apply.',
       },
       {
         key: 'convenience', label: 'Convenience', ratio: '4:5',
@@ -82,7 +87,7 @@ window.PROJECTS = [
         pain: 'Ten-step routines feel like a chore, and skin still feels tight by 10 a.m.',
         hook: 'Calm skin before coffee.',
         rationale: 'A time-anchored promise is specific and easy to picture. The single bottle as hero and the short supporting line keep the message to one idea: this step is quick.',
-        metric: 'Link click-through rate and cost per landing-page view.',
+        metric: 'Link click-through rate and cost per landing-page view, then cost per purchase once enough sales come in.',
       },
       {
         key: 'lifestyle', label: 'Lifestyle', ratio: '9:16',
@@ -93,14 +98,14 @@ window.PROJECTS = [
         pain: 'Cluttered shelves and loud packaging make a routine feel like more work.',
         hook: 'Make room for a little calm.',
         rationale: 'The story format and a real bathroom setting show the product in daily life. Soft light and minimal copy match how people already share their shelves.',
-        metric: 'Story completion rate and link click-through rate.',
+        metric: 'Story link click-through rate and cost per landing-page view, compared with the 4:5 feed version of the same offer.',
       },
     ],
     abTests: [
-      { variable: 'Hook', a: 'Time-based benefit ("Calm skin before coffee.")', b: 'Slow-morning mood ("Your skin deserves a slower morning.")', measure: 'Thumb-stop rate and CTR' },
+      { variable: 'Hook', a: 'Time-based benefit ("Calm skin before coffee.")', b: 'Slow-morning mood ("Your skin deserves a slower morning.")', measure: 'Link CTR and cost per add-to-cart' },
       { variable: 'Format', a: '4:5 feed static', b: '9:16 story static', measure: 'Cost per landing-page view' },
     ],
-    intendedMetrics: ['Thumb-stop rate (3-second views ÷ impressions)', 'Link CTR', 'Cost per add-to-cart', 'Comment sentiment on "sensitive skin"'],
+    intendedMetrics: ['Link CTR (link clicks ÷ impressions)', 'Cost per landing-page view', 'Cost per add-to-cart', 'Cost per purchase (the campaign objective)', 'Comment sentiment on "sensitive skin"'],
     deliverables: ['Creative brief', '1 cover ad (4:5)', '3 variations (4:5, 1:1, 9:16)', 'Primary text, headline and description', 'A/B test plan'],
   },
   {
@@ -115,7 +120,7 @@ window.PROJECTS = [
     label: 'Self-Initiated Concept Project',
     cover: { src: 'assets/creatives/web/volterra-a.webp', full: 'assets/creatives/originals/volterra-a.png', ratio: '16:9', alt: 'VOLTERRA concept ad: black over-ear headphones on a dark background beside the headline "The city, on mute."' },
     hero: { src: 'assets/creatives/web/volterra-b.webp', alt: 'VOLTERRA concept ad: a man wearing headphones, headline "Less noise. More you."' },
-    previewVideo: null,
+    videos: [],
     identity: {
       palette: ['#121518', '#23272B', '#FF5A1F', '#F2F2F2'],
       type: 'Wide, heavy grotesk; technical but human',
@@ -159,7 +164,7 @@ window.PROJECTS = [
       { variable: 'Opening second', a: 'Noisy subway with "Too loud?" super', b: 'Silent product close-up', measure: '3-second view rate' },
       { variable: 'Angle', a: 'Commute', b: 'Open office', measure: 'CTR by audience segment' },
     ],
-    intendedMetrics: ['3-second and ThruPlay view rate', 'Average watch time', 'Landing-page CTR', 'Cost per product-page view'],
+    intendedMetrics: ['3-second video view rate and ThruPlay rate (video)', 'Average watch time (video)', 'Link CTR (video and statics)', 'Cost per product-page view'],
     deliverables: ['Creative brief', '15-second video storyboard (6 frames)', 'Script with on-screen supers', '1 cover static (16:9)', '3 static variations', 'A/B test plan'],
   },
   {
@@ -174,7 +179,7 @@ window.PROJECTS = [
     label: 'Self-Initiated Concept Project',
     cover: { src: 'assets/creatives/web/forme-a.webp', full: 'assets/creatives/originals/forme-a.png', ratio: '9:16', alt: 'FORME concept ad: black-and-white photo of a woman training in a gym, with the headline "Built for the rep you almost skipped."' },
     hero: { src: 'assets/creatives/web/forme-b.webp', alt: 'FORME concept ad: athlete mid pull-up in black and white, headline "Show up anyway."' },
-    previewVideo: null,
+    videos: [],
     identity: {
       palette: ['#D8D4CC', '#111111', '#E2231A', '#FFFFFF'],
       type: 'Condensed-feel heavy grotesk, tape-style repeating wordmark',
@@ -218,7 +223,7 @@ window.PROJECTS = [
       { variable: 'Creator vs. brand', a: 'Creator-style handheld video', b: 'Polished studio cut', measure: 'Average watch time and CTR' },
       { variable: 'Hook line', a: '"I almost didn\'t go today."', b: '"Squat test, no filter."', measure: '3-second view rate' },
     ],
-    intendedMetrics: ['Hook rate (3-second views)', 'Hold rate (ThruPlays ÷ 3-second views)', 'CTR', 'Saves and shares'],
+    intendedMetrics: ['Hook rate (3-second video views ÷ impressions)', 'Hold rate (ThruPlays ÷ 3-second video views)', 'Link CTR', 'Cost per purchase (the campaign objective)', 'Saves and shares'],
     deliverables: ['Creative brief', 'UGC creator script and shot list', '15-second storyboard', '1 cover static (9:16)', '3 variations', 'A/B test plan'],
   },
   {
@@ -233,14 +238,14 @@ window.PROJECTS = [
     label: 'Self-Initiated Concept Project',
     cover: { src: 'assets/creatives/web/brew-a.webp', full: 'assets/creatives/originals/brew-a.png', ratio: '1:1', alt: 'BREW & CO. concept ad: an iced latte beside a cream panel with the headline "Your 3 p.m., sorted."' },
     hero: { src: 'assets/creatives/web/brew-b.webp', alt: 'BREW & CO. concept ad: milk poured into iced coffee, headline "Pour. Ice. Enjoy."' },
-    previewVideo: null,
+    videos: [],
     identity: {
       palette: ['#F1E4CC', '#5A3523', '#D9622B', '#2B1A12'],
       type: 'Friendly heavy grotesk, short punchy lines',
       voice: 'Playful, casual, office-humour',
     },
     brief: 'Grow a DTC iced-coffee subscription with office workers and remote workers. Position it as an everyday ritual, not a treat.',
-    overview: 'A square-first static system with feed and story variations, plus a POV-style UGC hook for TikTok.',
+    overview: 'A square-first static system with feed and story variations, plus a creator-style 9:16 story variation.',
     brandIntro: 'BREW & CO. is a fictional small-batch cold brew sold in bottles and shipped weekly.',
     challenge: 'Coffee ads tend to look the same: steam, beans, latte art. The hypothetical challenge is to own a specific moment in the day.',
     targetCustomer: 'Office and remote workers aged 22–40 in the US, UK and Canada who buy café iced coffee several times a week.',
@@ -265,7 +270,7 @@ window.PROJECTS = [
       { variable: 'Headline', a: 'Time-based ("Your 3 p.m., sorted.")', b: 'Ritual ("Pour. Ice. Enjoy.")', measure: 'CTR and cost per subscription start' },
       { variable: 'Offer framing', a: '6-pack', b: 'Weekly subscription', measure: 'Conversion rate on landing page' },
     ],
-    intendedMetrics: ['CTR', 'Cost per subscription start', 'Landing-page conversion rate', 'Comment and share volume on POV variant'],
+    intendedMetrics: ['CTR', 'Cost per subscription start', 'Landing-page conversion rate', 'Story link CTR on the creator-style 9:16 variation'],
     deliverables: ['Creative brief', '1 cover static (1:1)', '3 variations (4:5, 1:1, 9:16)', 'Ad copy set', 'A/B test plan'],
   },
   {
@@ -280,7 +285,7 @@ window.PROJECTS = [
     label: 'Self-Initiated Concept Project',
     cover: { src: 'assets/creatives/web/noire-a.webp', full: 'assets/creatives/originals/noire-a.png', ratio: '9:16', alt: 'NOIRÉ concept ad: a warmly lit profile and an amber fragrance bottle under the italic headline "Leave before your scent does."' },
     hero: { src: 'assets/creatives/web/noire-b.webp', alt: 'NOIRÉ concept ad: amber fragrance bottle on black, headline "An impression without a word."' },
-    previewVideo: null,
+    videos: [],
     identity: {
       palette: ['#0B0A08', '#141210', '#C8A25A', '#F1E7D0'],
       type: 'Italic serif headlines, spaced serif wordmark',
@@ -324,7 +329,7 @@ window.PROJECTS = [
       { variable: 'Copy length', a: 'Three-word headline only', b: 'Headline plus ingredient line', measure: 'Brand recall lift (survey) and CTR' },
       { variable: 'Audience framing', a: 'Self-purchase', b: 'Gift for him', measure: 'Cost per add-to-cart' },
     ],
-    intendedMetrics: ['ThruPlay rate', 'Brand recall lift (platform survey)', 'CTR', 'Add-to-cart rate during gifting window'],
+    intendedMetrics: ['ThruPlay rate (video)', 'Ad recall lift (platform brand-lift survey, needs minimum spend)', 'Link CTR (statics)', 'Add-to-cart rate during the gifting window'],
     deliverables: ['Creative brief', 'Product cut-out and lighting direction', '15-second cinematic storyboard', '1 cover static (9:16)', '3 variations', 'A/B test plan'],
   },
   {
@@ -339,7 +344,7 @@ window.PROJECTS = [
     label: 'Self-Initiated Concept Project',
     cover: { src: 'assets/creatives/web/flowstate-a.webp', full: 'assets/creatives/originals/flowstate-a.png', ratio: '16:9', alt: 'FLOWSTATE concept ad: a task-planner app window with a focus timer beside the headline "Plan less. Finish more."' },
     hero: { src: 'assets/creatives/web/flowstate-b.webp', alt: 'FLOWSTATE concept ad: browser tabs above a plan card, headline "Too many tabs. One clear plan."' },
-    previewVideo: null,
+    videos: [],
     identity: {
       palette: ['#F1F4FA', '#0F1E3D', '#2F6BFF', '#FFFFFF'],
       type: 'Clean heavy grotesk with UI-style body text',

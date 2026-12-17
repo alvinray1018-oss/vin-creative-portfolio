@@ -22,6 +22,15 @@
   const CAT_SERVICE = { static: 'static', video: 'video', ai: 'ai', ugc: 'ugc', social: 'social', strategy: 'strategy' };
   const PLACEMENT = { '9:16': 'Reels, TikTok and Stories', '4:5': 'Instagram and Facebook feed', '1:1': 'feed and carousel', '16:9': 'YouTube and landing pages' };
   const SIZE = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080], '16:9': [1920, 1080] };
+  // Responsive images: every assets/creatives/web/<name>.webp also has a 640px copy in web/640/.
+  const rs = (src, w, sizes) => (/assets\/creatives\/web\/[^/]+\.webp$/.test(src) && !/-720\.webp$/.test(src) ? ` srcset="${esc(src.replace('/web/', '/web/640/'))} 640w, ${esc(src)} ${w}w" sizes="${sizes}"` : '');
+  const small = (src) => (/assets\/creatives\/web\/[^/]+\.webp$/.test(src) ? src.replace('/web/', '/web/640/') : src);
+  // Real video ads: a project's `videos` list. Nothing video-related renders until a real file is listed.
+  const VIDEO_TYPES = { mp4: 'video/mp4', webm: 'video/webm' };
+  const vids = (p) => (Array.isArray(p.videos) ? p.videos.filter((x) => x && Array.isArray(x.sources) && x.sources.length) : []);
+  const vSources = (x) => x.sources.map((src) => `<source src="${esc(src)}" type="${VIDEO_TYPES[String(src).split('.').pop().toLowerCase()] || ''}">`).join('');
+  // If no listed file can be loaded, take the player out instead of showing a broken one.
+  const guardVideo = (video, onFail) => { const ss = $$('source', video); const last = ss[ss.length - 1]; if (last) last.addEventListener('error', onFail); video.addEventListener('error', onFail); };
   const ratioNum = (r) => { const [w, h] = SIZE[r] || [1, 1]; return w / h; };
   const formats = (p) => p.categories.map((c) => FORMAT[c]).filter(Boolean);
   const listJoin = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
@@ -29,6 +38,21 @@
   /* ---------- global email, year, availability ---------- */
   if (SITE.email) $$('[data-email-link]').forEach((a) => { a.href = 'mailto:' + SITE.email; a.textContent = SITE.email; });
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- portfolio PDF: shown only when configured AND the file really exists ---------- */
+  const pdfBox = $('[data-portfolio-pdf]'); const pdfCfg = SITE.portfolioPdf;
+  if (pdfBox && pdfCfg && pdfCfg.src && window.fetch) {
+    fetch(pdfCfg.src, { method: 'HEAD', cache: 'no-store' }).then((r) => {
+      const type = r.headers.get('content-type') || '';
+      if (!r.ok || (type && !/pdf|octet-stream/i.test(type))) return;
+      const link = $('[data-portfolio-pdf-link]', pdfBox);
+      link.href = pdfCfg.src;
+      if (pdfCfg.filename) link.setAttribute('download', pdfCfg.filename);
+      const meta = $('[data-portfolio-pdf-meta]', pdfBox);
+      if (meta) meta.textContent = pdfCfg.note || '';
+      pdfBox.hidden = false;
+    }).catch(() => {});
+  }
   const avail = $('[data-availability]');
   if (avail && SITE.availability) {
     if (SITE.availability.available === false) avail.hidden = true;
@@ -143,12 +167,12 @@
     // The first slide ships in the HTML (fast first paint); keep it and add the others.
     const first = $('.show__slide', stage);
     // Hidden slides get their image after the page has loaded, so they never compete with the first one.
-    const slideHTML = (it, i) => `<div class="show__slide${i === 0 ? ' is-active' : ''}" data-slide="${i}"><img ${i === 0 ? `src="${esc(it.img.src)}" fetchpriority="high"` : `data-src="${esc(it.img.src)}"`} alt="${esc(it.img.alt)}" width="1080" height="1350" decoding="async"></div>`;
+    const slideHTML = (it, i) => `<div class="show__slide${i === 0 ? ' is-active' : ''}" data-slide="${i}"><img ${i === 0 ? `src="${esc(it.img.src)}" fetchpriority="high"` : `data-src="${esc(it.img.src)}" data-srcset="${esc(small(it.img.src))} 640w, ${esc(it.img.src)} 1080w" sizes="(min-width: 1024px) 440px, (min-width: 640px) 460px, 92vw"`} alt="${esc(it.img.alt)}" width="1080" height="1350" decoding="async"></div>`;
     const thumbSrc = (src) => src.replace('/web/', '/thumbs/');
     const rest = items.map(slideHTML).slice(first ? 1 : 0).join('') + '<button class="show__stage-btn" type="button" data-show-zoom></button>';
     if (first) first.insertAdjacentHTML('afterend', rest); else stage.innerHTML = rest;
     thumbs.innerHTML = items.map((it, i) => `<button class="show__thumb" type="button" data-thumb="${i}" aria-label="Show ${esc(it.p.brand)}, ${esc(it.p.industry)}"${i === 0 ? ' aria-current="true"' : ''}><img src="${esc(thumbSrc(it.img.src))}" alt="" width="64" height="80" decoding="async"></button>`).join('');
-    const fill = (img) => { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
+    const fill = (img) => { if (img && img.dataset.src) { if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); } img.src = img.dataset.src; img.removeAttribute('data-src'); } };
     const fillAll = () => $$('img[data-src]', stage).forEach(fill);
     // Load the remaining slides a little after the page settles, well before autoplay reaches them.
     const later = () => setTimeout(fillAll, 2000);
@@ -195,8 +219,8 @@
   if (gallery) {
     gallery.innerHTML = PROJECTS.map((p) => {
       const r = p.cover.ratio; const [w, h] = SIZE[r];
-      return `<article class="card${ratioNum(r) < 0.7 ? ' card--tall' : ''}" data-id="${esc(p.id)}" data-cats="${esc(p.categories.join(' '))}" style="--r:${ratioNum(r).toFixed(4)};--ar:${w} / ${h}">
-        <button class="card__media" type="button" data-open="${esc(p.id)}" aria-label="View the ${esc(p.brand)} campaign"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>
+      return `<article class="card${ratioNum(r) < 0.7 ? ' card--tall' : ''}"${vids(p).length ? ' data-preview' : ''} data-id="${esc(p.id)}" data-cats="${esc(p.categories.join(' '))}" style="--r:${ratioNum(r).toFixed(4)};--ar:${w} / ${h}">
+        <button class="card__media" type="button" data-open="${esc(p.id)}" aria-label="View the ${esc(p.brand)} campaign"><img src="${esc(p.cover.src)}"${rs(p.cover.src, w, '(min-width: 640px) 50vw, 92vw')} alt="${esc(p.cover.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>
         <div class="card__info">
           <h3 class="card__brand">${esc(p.brand)}</h3>
           <p class="card__industry">${esc(p.industry)}</p>
@@ -207,6 +231,22 @@
       </article>`;
     }).join('');
     gallery.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openCase(b.dataset.open, b); });
+    // Muted hover previews: mouse devices only, only for projects with a real video file, never with reduced motion.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) $$('.card[data-preview]', gallery).forEach((card) => {
+      const p = PROJECTS.find((x) => x.id === card.dataset.id); const x = vids(p)[0]; const media = $('.card__media', card); let v = null;
+      const start = () => {
+        if (reduced.matches) return;
+        if (!v) {
+          media.insertAdjacentHTML('beforeend', `<video class="card__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"${x.poster ? ` poster="${esc(x.poster)}"` : ''}>${vSources(x)}</video>`);
+          v = $('.card__preview', media);
+          guardVideo(v, () => { v.hidden = true; card.removeAttribute('data-preview'); card.classList.remove('is-previewing'); });
+        }
+        if (!v.hidden) v.play().then(() => card.classList.add('is-previewing')).catch(() => {});
+      };
+      const stop = () => { card.classList.remove('is-previewing'); if (v) v.pause(); };
+      media.addEventListener('pointerenter', start); media.addEventListener('pointerleave', stop);
+      media.addEventListener('focus', start); media.addEventListener('blur', stop);
+    });
     $$('.card', gallery).forEach((c) => c.classList.add('reveal'));
 
     filtersEl.innerHTML = FILTERS.map((f) => {
@@ -272,7 +312,7 @@
       </div>`)}
 
       ${sec('main', 'Main advertisement', '', `<div class="cs-main cs-main--${shape}">
-        <div><button class="cs-main__art" type="button" data-view="0" aria-label="Open the main ${esc(p.brand)} ad full screen"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt)}" width="${cw}" height="${ch}" decoding="async"></button>
+        <div><button class="cs-main__art" type="button" data-view="0" aria-label="Open the main ${esc(p.brand)} ad full screen"><img src="${esc(p.cover.src)}"${rs(p.cover.src, cw, '(min-width: 1024px) 50vw, 92vw')} alt="${esc(p.cover.alt)}" width="${cw}" height="${ch}" decoding="async"></button>
         <p class="cs-main__cap">${esc(r)} for ${esc(PLACEMENT[r] || '')}. Select the image to view full resolution.</p></div>
         <div class="adcopy">
           <p><strong>Headline</strong>${esc(p.copy.headline)}</p>
@@ -283,8 +323,15 @@
       </div>`)}
 
       ${sec('variations', 'Creative variations', 'Each variation is designed for testing one change: the hook, the angle or the placement.', `<div class="variations">
-        ${p.variations.map((x) => { const [w, h] = SIZE[x.ratio]; return `<div class="variation"><button type="button" data-view="${v++}" aria-label="Open ${esc(x.name)} full screen"><img src="${esc(x.src)}" alt="${esc(x.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button><h4>${esc(x.name)}, ${esc(x.ratio)}</h4><p>${esc(x.hook)}</p></div>`; }).join('')}
+        ${p.variations.map((x) => { const [w, h] = SIZE[x.ratio]; return `<div class="variation"><button type="button" data-view="${v++}" aria-label="Open ${esc(x.name)} full screen"><img src="${esc(x.src)}"${rs(x.src, w, '(min-width: 768px) 30vw, 92vw')} alt="${esc(x.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button><h4>${esc(x.name)}, ${esc(x.ratio)}</h4><p>${esc(x.hook)}</p></div>`; }).join('')}
       </div>`)}
+
+      ${vids(p).length ? sec('video', vids(p).length > 1 ? 'Video ads' : 'Video ad', 'Use the player controls for sound, captions and full screen.', `<div class="cs-videos">
+        ${vids(p).map((x, i) => `<figure class="cs-video cs-video--${x.ratio === '16:9' ? 'wide' : 'tall'}">
+          <video controls playsinline preload="metadata"${x.poster ? ` poster="${esc(x.poster)}"` : ''} aria-label="${esc(x.title || p.brand + ' video ad ' + (i + 1))}">${vSources(x)}${x.captions ? `<track kind="captions" src="${esc(x.captions)}" srclang="${esc(x.captionsLang || 'en')}" label="${esc(x.captionsLabel || 'English')}" default>` : ''}</video>
+          <figcaption>${esc(x.title || 'Video ad')}${x.ratio ? `, ${esc(x.ratio)}` : ''}${x.length ? `, ${esc(x.length)}` : ''}</figcaption>
+        </figure>`).join('')}
+      </div>`) : ''}
 
       ${p.storyboard ? sec('sb', 'Video storyboard', 'Planning frames for a 15-second 9:16 video. This is a storyboard, not a produced video.', `<div class="storyboard-img"><button type="button" data-view="${v++}" aria-label="Open the ${esc(p.brand)} storyboard full screen"><img src="${esc(p.storyboard.src)}" alt="${esc(p.storyboard.alt)}" width="1920" height="1080" loading="lazy" decoding="async"></button></div>`) : ''}
 
@@ -292,7 +339,7 @@
           <thead><tr><th scope="col">Variable</th><th scope="col">Version A</th><th scope="col">Version B</th><th scope="col">Measured by</th></tr></thead>
           <tbody>${p.abTests.map((t) => `<tr><td>${esc(t.variable)}</td><td>${esc(t.a)}</td><td>${esc(t.b)}</td><td>${esc(t.measure)}</td></tr>`).join('')}</tbody>
         </table></div>
-        <ul class="metrics" aria-label="Metrics I would track">${p.intendedMetrics.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`)}
+        <h4 class="metrics__title">Proposed KPIs (planned, not results)</h4><ul class="metrics" aria-label="Proposed KPIs, planned and not results">${p.intendedMetrics.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`)}
 
       <section class="cs-sec" aria-label="Start a similar project"><div class="cs-wrap">
         <div class="cs-cta">
@@ -303,7 +350,7 @@
 
       ${next ? `<section class="cs-sec" aria-label="Next campaign"><div class="cs-wrap">
         <button class="cs-next" type="button" data-case-goto="${esc(next.id)}">
-          <img src="${esc((next.hero || next.cover).src)}" alt="" width="96" height="120" loading="lazy" decoding="async">
+          <img src="${esc(small((next.hero || next.cover).src))}" alt="" width="96" height="120" loading="lazy" decoding="async">
           <span><span class="cs-next__label">Next campaign</span><span class="cs-next__name">${esc(next.brand)}: ${esc(next.campaign)}</span></span>
           <span class="cs-next__arrow" aria-hidden="true">Next</span>
         </button>
@@ -330,6 +377,7 @@
     $('[data-case-prev]').disabled = !multi; $('[data-case-next]').disabled = !multi;
     $$('[data-view]', caseBody).forEach((b) => b.addEventListener('click', () => openViewer(viewList(p), +b.dataset.view, b)));
     const go = $('[data-case-goto]', caseBody); if (go) go.addEventListener('click', () => stepCase(1));
+    $$('.cs-video video', caseBody).forEach((v) => guardVideo(v, () => { const fig = v.closest('.cs-video'); fig.hidden = true; const secEl = fig.closest('.cs-sec'); if (secEl && !$$('.cs-video:not([hidden])', secEl).length) secEl.hidden = true; }));
     $('[data-case-inquire]', caseBody).addEventListener('click', () => {
       caseDlg.close();
       prefillInquiry({ serviceId: CAT_SERVICE[p.categories[0]], campaign: `${p.brand}, ${p.campaign}` });
@@ -353,6 +401,7 @@
     $('[data-case-prev]').addEventListener('click', () => stepCase(-1));
     $('[data-case-next]').addEventListener('click', () => stepCase(1));
     caseDlg.addEventListener('close', () => {
+      $$('video', caseBody).forEach((v) => v.pause());
       document.body.style.overflow = '';
       if (location.hash.startsWith('#work/')) history.replaceState(null, '', '#work');
       const back = caseReturn && caseReturn.isConnected && caseReturn.offsetParent ? caseReturn : $(`.card[data-id="${caseId}"]:not([hidden]) .card__cta`);
@@ -377,7 +426,7 @@
         ${B.map((b, i) => `<button class="bd__tab" type="button" role="tab" id="bd-tab-${i}" aria-controls="bd-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span>${letters[i]}.</span>${esc(b.label)}</button>`).join('')}
       </div>
       ${B.map((b, i) => { const [w, h] = SIZE[b.ratio] || SIZE['4:5']; return `<div class="bd__panel" role="tabpanel" id="bd-panel-${i}" aria-labelledby="bd-tab-${i}" tabindex="0"${i === 0 ? '' : ' hidden'}>
-        <button class="bd__media" type="button" data-bd-view="${i}" aria-label="Open the ${esc(b.label.toLowerCase())} ad full screen"><img src="${esc(b.src)}" alt="${esc(b.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>
+        <button class="bd__media" type="button" data-bd-view="${i}" aria-label="Open the ${esc(b.label.toLowerCase())} ad full screen"><img src="${esc(b.src)}"${rs(b.src, w, '(min-width: 1024px) 40vw, 92vw')} alt="${esc(b.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>
         <div>
           <dl class="bd__facts">
             <div class="bd__fact bd__fact--wide bd__fact--lead"><dt>Marketing angle: ${esc(b.label)}</dt><dd>${esc(b.angle)}</dd></div>
@@ -477,7 +526,7 @@
       <div><h3 class="service__title">${esc(s.title)}</h3><p class="service__summary">${esc(s.summary)}</p></div>
       <div><ul class="service__list">${s.deliverables.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
         <a class="btn btn--ghost btn--sm" href="#contact" data-pick-service="${esc(s.id)}">Ask about ${esc(s.title.toLowerCase())}</a></div>
-      <div class="service__img"><img src="${esc(s.example)}" alt="${esc(s.exampleAlt)}" width="1080" height="1350" loading="lazy" decoding="async"></div>
+      <div class="service__img"><img src="${esc(small(s.example))}" alt="${esc(s.exampleAlt)}" width="1080" height="1350" loading="lazy" decoding="async"></div>
     </article>`).join('');
   }
 
