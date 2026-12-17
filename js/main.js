@@ -6,44 +6,33 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const desktop = matchMedia('(min-width: 1024px)');
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const CATEGORIES = [
-    { id: 'all', label: 'All' },
+  /* Gallery filters. Projects keep every category in their data; only these four are filters. */
+  const FILTERS = [
+    { id: 'all', label: 'All Work' },
     { id: 'static', label: 'Static Ads' },
-    { id: 'video', label: 'Video Ads' },
-    { id: 'ai', label: 'AI Product Ads' },
-    { id: 'ugc', label: 'UGC-Style Ads' },
-    { id: 'social', label: 'Social Media Creatives' },
+    { id: 'video', label: 'Video Concepts' },
+    { id: 'ai', label: 'AI Product Visuals' },
     { id: 'strategy', label: 'Creative Strategy' },
   ];
-  const catLabel = (id) => (CATEGORIES.find((c) => c.id === id) || {}).label || id;
-  const PLACEMENT = { '9:16': 'Reels, TikTok, Stories', '4:5': 'Instagram and Facebook feed', '1:1': 'Feed and carousel', '16:9': 'YouTube and landing pages' };
-  const ratioClass = (r) => 'card--' + r.replace(':', 'x');
+  const FORMAT = { static: 'static ads', video: 'video concept', ai: 'AI product visuals', ugc: 'UGC-style ads', social: 'social creatives', strategy: 'creative strategy' };
+  const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const CAT_SERVICE = { static: 'static', video: 'video', ai: 'ai', ugc: 'ugc', social: 'social', strategy: 'strategy' };
+  const PLACEMENT = { '9:16': 'Reels, TikTok and Stories', '4:5': 'Instagram and Facebook feed', '1:1': 'feed and carousel', '16:9': 'YouTube and landing pages' };
+  const SIZE = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080], '16:9': [1920, 1080] };
+  const ratioNum = (r) => { const [w, h] = SIZE[r] || [1, 1]; return w / h; };
+  const formats = (p) => p.categories.map((c) => FORMAT[c]).filter(Boolean);
+  const listJoin = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
 
-  /* ---------- intro (once per session) ---------- */
-  try { sessionStorage.setItem('vin-intro', '1'); } catch (e) { /* storage blocked: ignore */ }
-
-  /* ---------- global email + year ---------- */
+  /* ---------- global email, year, availability ---------- */
   if (SITE.email) $$('[data-email-link]').forEach((a) => { a.href = 'mailto:' + SITE.email; a.textContent = SITE.email; });
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
-
-  /* ---------- availability ---------- */
   const avail = $('[data-availability]');
-  if (avail) {
-    if (SITE.availability && SITE.availability.available === false) avail.hidden = true;
-    else if (SITE.availability && SITE.availability.text) $('[data-availability-text]', avail).textContent = SITE.availability.text;
-  }
-
-  /* ---------- headline split ---------- */
-  const title = $('[data-split]');
-  if (title) {
-    const words = title.textContent.trim().split(/\s+/);
-    title.setAttribute('aria-label', title.textContent.trim());
-    title.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
-    requestAnimationFrame(() => title.classList.add('is-ready'));
+  if (avail && SITE.availability) {
+    if (SITE.availability.available === false) avail.hidden = true;
+    else if (SITE.availability.text) $('[data-availability-text]', avail).textContent = SITE.availability.text;
   }
 
   /* ---------- header + nav ---------- */
@@ -55,38 +44,35 @@
   const indicator = $('.nav__indicator');
   const moveIndicator = (link) => {
     if (!indicator) return;
-    if (!link) { indicator.style.opacity = 0; return; }
+    if (!link || !link.offsetParent) { indicator.style.opacity = 0; return; }
     const navBox = link.closest('.nav').getBoundingClientRect(); const b = link.getBoundingClientRect();
     indicator.style.opacity = 1; indicator.style.width = (b.width - 28) + 'px'; indicator.style.transform = `translateX(${b.left - navBox.left + 14}px)`;
   };
-  const sectionIds = navLinks.map((a) => a.getAttribute('href').slice(1));
-  const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-  let current = null;
+  const sectionEls = navLinks.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  let currentSec = null;
   const setActive = (id) => {
-    if (id === current) return; current = id;
-    navLinks.forEach((a) => { const on = a.getAttribute('href') === '#' + id; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (id === currentSec) return; currentSec = id;
+    navLinks.forEach((a) => { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     moveIndicator(navLinks.find((a) => a.getAttribute('href') === '#' + id));
   };
   const pickSection = () => {
     const line = innerHeight * 0.35; let found = null;
-    for (const s of sectionEls) { const r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) found = s.id; }
-    // Packages and FAQ have no nav link, so the indicator clears there.
+    sectionEls.forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) found = s.id; });
     setActive(found);
   };
-  addEventListener('scroll', () => requestAnimationFrame(pickSection), { passive: true });
-  addEventListener('resize', () => { const a = navLinks.find((l) => l.hasAttribute('aria-current')); moveIndicator(a); });
+  let navTick = false;
+  addEventListener('scroll', () => { if (navTick) return; navTick = true; requestAnimationFrame(() => { pickSection(); navTick = false; }); }, { passive: true });
+  addEventListener('resize', () => moveIndicator(navLinks.find((l) => l.hasAttribute('aria-current'))));
   pickSection();
 
   /* ---------- mobile menu ---------- */
   const menuBtn = $('[data-menu-btn]'); const menu = $('[data-menu]');
   const openMenu = () => {
-    menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open'));
-    menuBtn.setAttribute('aria-expanded', 'true'); $('.menu-btn__label', menuBtn).textContent = 'Close';
+    menu.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); $('.menu-btn__label', menuBtn).textContent = 'Close';
     document.body.classList.add('menu-open'); $('a', menu).focus();
   };
   const closeMenu = (returnFocus = true) => {
-    menu.classList.remove('is-open'); menu.hidden = true;
-    menuBtn.setAttribute('aria-expanded', 'false'); $('.menu-btn__label', menuBtn).textContent = 'Menu';
+    menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); $('.menu-btn__label', menuBtn).textContent = 'Menu';
     document.body.classList.remove('menu-open'); if (returnFocus) menuBtn.focus();
   };
   if (menuBtn && menu) {
@@ -104,60 +90,29 @@
     desktop.addEventListener('change', (e) => { if (e.matches && !menu.hidden) closeMenu(false); });
   }
 
-  /* ---------- hero feed ---------- */
-  const track = $('[data-feed]'); const feed = track && track.closest('.feed');
-  if (track) {
-    const imgs = [];
-    PROJECTS.forEach((p) => { imgs.push({ src: p.cover.src, alt: '' }); (p.variations || []).slice(0, 1).forEach((v) => imgs.push({ src: v.src, alt: '' })); });
-    const html = imgs.map((i) => `<img src="${esc(i.src)}" alt="" loading="eager" decoding="async">`).join('');
-    track.innerHTML = html + html; // second copy for a seamless loop
-    const items = () => $$('img', track);
-    let idx = 0; let timer = null; let visible = true; let running = false;
-    const offsetOf = (i) => items()[i].offsetTop - 6;
-    const step = () => {
-      if (!visible || document.hidden) { running = false; return; }
-      running = true; feed.classList.remove('is-stopped');
-      const from = offsetOf(idx); idx += 1;
-      const to = offsetOf(idx);
-      const anim = track.animate([{ transform: `translateY(${-from}px)` }, { transform: `translateY(${-to}px)` }], { duration: 950, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' });
-      anim.onfinish = () => {
-        if (idx >= imgs.length) { idx = 0; track.getAnimations().forEach((a) => a.cancel()); track.style.transform = 'translateY(0)'; }
-        // every third item the feed "stops" longer, the moment the headline promises
-        const stop = idx % 3 === 0;
-        feed.classList.toggle('is-stopped', stop);
-        timer = setTimeout(step, stop ? 2400 : 650);
-      };
-    };
-    const start = () => { if (!running && !reduced.matches) { clearTimeout(timer); timer = setTimeout(step, 1600); running = true; } };
-    if (reduced.matches) feed.classList.add('is-stopped');
-    else {
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { threshold: 0.2 }).observe(feed);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) start(); });
-    }
-  }
-
-  /* ---------- viewer (fullscreen images) ---------- */
+  /* ---------- fullscreen viewer ---------- */
   const viewer = $('[data-viewer]'); const vImg = $('[data-viewer-img]'); const vCap = $('[data-viewer-cap]');
   let vList = []; let vIdx = 0; let vReturn = null;
   const showV = (i) => {
     vIdx = (i + vList.length) % vList.length; const it = vList[vIdx];
-    vImg.src = it.src; vImg.alt = it.alt || ''; vCap.textContent = `${it.caption || it.alt || ''} (${vIdx + 1} of ${vList.length})`;
+    vImg.src = it.src; vImg.alt = it.alt || '';
+    vCap.textContent = vList.length > 1 ? `${it.caption || ''} (${vIdx + 1} of ${vList.length})` : (it.caption || '');
     const multi = vList.length > 1; $('[data-viewer-prev]').hidden = !multi; $('[data-viewer-next]').hidden = !multi;
   };
-  const openViewer = (list, i, trigger) => { vList = list; vReturn = trigger || document.activeElement; showV(i); viewer.showModal(); $('[data-viewer-close]').focus(); };
+  const openViewer = (list, i, trigger) => { if (!viewer) return; vList = list; vReturn = trigger || document.activeElement; showV(i); viewer.showModal(); $('[data-viewer-close]').focus(); };
   if (viewer) {
     $('[data-viewer-close]').addEventListener('click', () => viewer.close());
     $('[data-viewer-prev]').addEventListener('click', () => showV(vIdx - 1));
     $('[data-viewer-next]').addEventListener('click', () => showV(vIdx + 1));
-    viewer.addEventListener('close', () => { if (vReturn && vReturn.focus) vReturn.focus(); });
+    viewer.addEventListener('close', () => { if (vReturn && vReturn.isConnected && vReturn.focus) vReturn.focus(); });
     viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
     viewer.addEventListener('keydown', (e) => {
+      if (vList.length < 2) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); showV(vIdx + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); showV(vIdx - 1); }
     });
     swipe(viewer, () => showV(vIdx + 1), () => showV(vIdx - 1));
   }
-
   function swipe(el, onLeft, onRight) {
     let x0 = null; let y0 = null;
     el.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
@@ -167,80 +122,112 @@
     }, { passive: true });
   }
 
-  /* ---------- showreel ---------- */
-  const reel = $('[data-reel]');
-  if (reel) {
-    if (SITE.showreel && SITE.showreel.src) {
-      $('[data-reel-note]').textContent = 'A short cut of recent ad work.';
-      reel.style.display = 'block';
-      reel.innerHTML = `<video controls playsinline preload="metadata" ${SITE.showreel.poster ? `poster="${esc(SITE.showreel.poster)}"` : ''}><source src="${esc(SITE.showreel.src)}"></video>`;
-    } else {
-      const boards = PROJECTS.filter((p) => p.storyboard).map((p) => ({ src: p.storyboard.src, alt: p.storyboard.alt, caption: `${p.brand}: storyboard, not a produced video` }));
-      reel.innerHTML = boards.map((b, i) => `<button type="button" data-i="${i}" aria-label="Open ${esc(b.caption)} full screen"><img src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy" decoding="async" width="1920" height="1080"></button>`).join('');
-      reel.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) openViewer(boards, +b.dataset.i, b); });
-    }
+  /* Tabs helper: arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern). */
+  function tabKeys(list, select) {
+    list.addEventListener('keydown', (e) => {
+      const tabs = $$('[role="tab"]', list); const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      let n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') n = 0; if (e.key === 'End') n = tabs.length - 1;
+      if (n === null) return; e.preventDefault(); tabs[n].focus(); select(n);
+    });
+  }
+
+  /* ---------- hero showcase ---------- */
+  const show = $('[data-show]');
+  if (show && PROJECTS.length) {
+    const stage = $('[data-show-stage]'); const thumbs = $('[data-show-thumbs]'); const cap = $('[data-show-caption]');
+    const pauseBtn = $('[data-show-pause]'); const openBtn = $('[data-show-open]');
+    const items = PROJECTS.map((p) => ({ p, img: p.hero || p.cover }));
+    // The first slide ships in the HTML (fast first paint); keep it and add the others.
+    const first = $('.show__slide', stage);
+    // Hidden slides get their image after the page has loaded, so they never compete with the first one.
+    const slideHTML = (it, i) => `<div class="show__slide${i === 0 ? ' is-active' : ''}" data-slide="${i}"><img ${i === 0 ? `src="${esc(it.img.src)}" fetchpriority="high"` : `data-src="${esc(it.img.src)}"`} alt="${esc(it.img.alt)}" width="1080" height="1350" decoding="async"></div>`;
+    const thumbSrc = (src) => src.replace('/web/', '/thumbs/');
+    const rest = items.map(slideHTML).slice(first ? 1 : 0).join('') + '<button class="show__stage-btn" type="button" data-show-zoom></button>';
+    if (first) first.insertAdjacentHTML('afterend', rest); else stage.innerHTML = rest;
+    thumbs.innerHTML = items.map((it, i) => `<button class="show__thumb" type="button" data-thumb="${i}" aria-label="Show ${esc(it.p.brand)}, ${esc(it.p.industry)}"${i === 0 ? ' aria-current="true"' : ''}><img src="${esc(thumbSrc(it.img.src))}" alt="" width="64" height="80" decoding="async"></button>`).join('');
+    const fill = (img) => { if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
+    const fillAll = () => $$('img[data-src]', stage).forEach(fill);
+    // Load the remaining slides a little after the page settles, well before autoplay reaches them.
+    const later = () => setTimeout(fillAll, 2000);
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+    let idx = 0; let timer = null; let userPaused = false; let hoverPause = false; let inView = true;
+    const zoom = $('[data-show-zoom]');
+    const go = (i) => {
+      idx = (i + items.length) % items.length; const { p } = items[idx];
+      fill($(`[data-slide="${idx}"] img`, stage));
+      $$('.show__slide', stage).forEach((s, k) => s.classList.toggle('is-active', k === idx));
+      $$('.show__thumb', thumbs).forEach((t, k) => { if (k === idx) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      cap.innerHTML = `<strong>${esc(p.brand)}</strong><span>${esc(p.industry)}. ${esc(cap1(listJoin(formats(p).slice(0, 2))))}.</span>`;
+      openBtn.setAttribute('aria-label', `Open the ${p.brand} campaign`);
+      zoom.setAttribute('aria-label', `Open the ${p.brand} campaign`);
+    };
+    const canRun = () => !reduced.matches && !userPaused && !hoverPause && inView && !document.hidden;
+    const schedule = () => { clearTimeout(timer); if (canRun()) timer = setTimeout(() => { go(idx + 1); schedule(); }, 4500); };
+    const setPaused = (v) => {
+      userPaused = v; pauseBtn.setAttribute('aria-pressed', String(v));
+      $('.show__pause-label', pauseBtn).textContent = v ? 'Play' : 'Pause';
+      pauseBtn.setAttribute('aria-label', v ? 'Play the campaign slideshow' : 'Pause the campaign slideshow');
+      schedule();
+    };
+    go(0);
+    pauseBtn.setAttribute('aria-label', 'Pause the campaign slideshow');
+    if (reduced.matches) pauseBtn.hidden = true; // no automatic movement, so nothing to pause
+    thumbs.addEventListener('click', (e) => { const b = e.target.closest('[data-thumb]'); if (b) { go(+b.dataset.thumb); schedule(); } });
+    pauseBtn.addEventListener('click', () => setPaused(!userPaused));
+    const open = (e) => openCase(items[idx].p.id, e.currentTarget);
+    openBtn.addEventListener('click', open); zoom.addEventListener('click', open);
+    show.addEventListener('pointerenter', () => { hoverPause = true; clearTimeout(timer); });
+    show.addEventListener('pointerleave', () => { hoverPause = false; schedule(); });
+    show.addEventListener('focusin', () => { hoverPause = true; clearTimeout(timer); });
+    show.addEventListener('focusout', (e) => { if (!show.contains(e.relatedTarget)) { hoverPause = false; schedule(); } });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; schedule(); }, { threshold: 0.25 }).observe(show);
+    document.addEventListener('visibilitychange', schedule);
+    reduced.addEventListener('change', () => { pauseBtn.hidden = reduced.matches; schedule(); });
+    schedule();
   }
 
   /* ---------- gallery + filters ---------- */
-  const gallery = $('[data-gallery]'); const filtersEl = $('[data-filters]'); const tpl = $('#tpl-card');
+  const gallery = $('[data-gallery]'); const filtersEl = $('[data-filters]');
   let visibleIds = PROJECTS.map((p) => p.id);
-  if (gallery && tpl) {
-    PROJECTS.forEach((p, i) => {
-      const node = tpl.content.firstElementChild.cloneNode(true);
-      node.classList.add(ratioClass(p.cover.ratio)); node.dataset.id = p.id; node.dataset.cats = p.categories.join(' ');
-      const media = $('.card__media', node); const img = $('img', node);
-      img.src = p.cover.src; img.alt = p.cover.alt;
-      const [w, h] = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080], '16:9': [1920, 1080] }[p.cover.ratio];
-      img.width = w; img.height = h;
-      media.style.aspectRatio = p.cover.ratio.replace(':', ' / ');
-      media.setAttribute('aria-label', `View project: ${p.campaign} for ${p.brand}`);
-      $('.card__ratio', node).textContent = `${p.cover.ratio}  ${PLACEMENT[p.cover.ratio] || ''}`;
-      $('.card__label', node).textContent = p.label;
-      $('.card__title', node).textContent = p.campaign;
-      $('[data-f="brand"]', node).textContent = `${p.brand} (fictional)`;
-      $('[data-f="industry"]', node).textContent = p.industry;
-      $('[data-f="objective"]', node).textContent = p.objective;
-      $('.card__concept', node).textContent = p.concept;
-      $('.card__cats', node).innerHTML = p.categories.map((c) => `<li>${esc(catLabel(c))}</li>`).join('');
-      $('.card__open', node).setAttribute('aria-label', `View project: ${p.campaign}`);
-      const open = (e) => openCase(p.id, e.currentTarget);
-      media.addEventListener('click', open); $('.card__open', node).addEventListener('click', open);
-      if (p.previewVideo) { // hover preview only when a real file exists
-        const v = document.createElement('video'); v.src = p.previewVideo; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('aria-hidden', 'true');
-        media.appendChild(v);
-        media.addEventListener('mouseenter', () => { if (!reduced.matches) { v.play().then(() => media.classList.add('is-playing')).catch(() => {}); } });
-        media.addEventListener('mouseleave', () => { v.pause(); media.classList.remove('is-playing'); });
-      }
-      node.classList.add('reveal');
-      gallery.appendChild(node);
-    });
-    applyOffsets();
+  if (gallery) {
+    gallery.innerHTML = PROJECTS.map((p) => {
+      const r = p.cover.ratio; const [w, h] = SIZE[r];
+      return `<article class="card${ratioNum(r) < 0.7 ? ' card--tall' : ''}" data-id="${esc(p.id)}" data-cats="${esc(p.categories.join(' '))}" style="--r:${ratioNum(r).toFixed(4)};--ar:${w} / ${h}">
+        <button class="card__media" type="button" data-open="${esc(p.id)}" aria-label="View the ${esc(p.brand)} campaign"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>
+        <div class="card__info">
+          <h3 class="card__brand">${esc(p.brand)}</h3>
+          <p class="card__industry">${esc(p.industry)}</p>
+          <p class="card__format">${esc(cap1(listJoin(formats(p).slice(0, 2))))}</p>
+          <p class="card__format">${esc(r)} cover for ${esc(PLACEMENT[r] || '')}</p>
+          <button class="btn btn--line btn--sm card__cta" type="button" data-open="${esc(p.id)}" aria-label="View the ${esc(p.brand)} campaign">View Campaign</button>
+        </div>
+      </article>`;
+    }).join('');
+    gallery.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openCase(b.dataset.open, b); });
+    $$('.card', gallery).forEach((c) => c.classList.add('reveal'));
 
-    filtersEl.innerHTML = CATEGORIES.map((c) => {
-      const n = c.id === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.categories.includes(c.id)).length;
-      return `<button class="filter" type="button" data-filter="${c.id}" aria-pressed="${c.id === 'all'}">${esc(c.label)}<span class="filter__n"><span class="sr-only">, </span>${n}<span class="sr-only"> ${n === 1 ? 'project' : 'projects'}</span></span></button>`;
+    filtersEl.innerHTML = FILTERS.map((f) => {
+      const n = f.id === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.categories.includes(f.id)).length;
+      return `<button class="filter" type="button" data-filter="${f.id}" aria-pressed="${f.id === 'all'}">${esc(f.label)}<span class="filter__n"><span class="sr-only">, </span>${n}<span class="sr-only"> ${n === 1 ? 'campaign' : 'campaigns'}</span></span></button>`;
     }).join('');
     filtersEl.addEventListener('click', (e) => { const b = e.target.closest('[data-filter]'); if (b) setFilter(b.dataset.filter); });
   }
-
-  function applyOffsets() {
-    const cards = $$('.card', gallery).filter((c) => !c.hidden);
-    cards.forEach((c, i) => c.classList.toggle('is-offset', i % 3 === 1 && !c.classList.contains('card--16x9')));
-  }
-
   function setFilter(id) {
     $$('[data-filter]', filtersEl).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
     const cards = $$('.card', gallery);
     const match = (c) => id === 'all' || c.dataset.cats.split(' ').includes(id);
     visibleIds = cards.filter(match).map((c) => c.dataset.id);
     const done = () => {
-      cards.forEach((c) => { c.hidden = !match(c); });
-      applyOffsets();
-      requestAnimationFrame(() => cards.forEach((c) => { if (match(c)) { c.classList.remove('is-hiding'); c.classList.add('is-in'); } }));
+      cards.forEach((c) => { c.hidden = !match(c); c.classList.add('is-in'); });
+      requestAnimationFrame(() => cards.forEach((c) => c.classList.remove('is-hiding')));
     };
-    if (reduced.matches) { cards.forEach((c) => c.classList.remove('is-hiding')); done(); }
-    else { cards.forEach((c) => c.classList.add('is-hiding')); setTimeout(done, 260); }
-    $('[data-filter-status]').textContent = `Showing ${visibleIds.length} ${visibleIds.length === 1 ? 'project' : 'projects'}${id === 'all' ? '' : ' in ' + catLabel(id)}.`;
+    if (reduced.matches) done();
+    else { cards.forEach((c) => c.classList.add('is-hiding')); setTimeout(done, 220); }
+    const f = FILTERS.find((x) => x.id === id);
+    $('[data-filter-status]').textContent = `Showing ${visibleIds.length} ${visibleIds.length === 1 ? 'campaign' : 'campaigns'}${id === 'all' ? '' : ' in ' + f.label}.`;
   }
 
   /* ---------- case study ---------- */
@@ -248,117 +235,110 @@
   let caseId = null; let caseReturn = null;
   const caseList = () => (visibleIds.length ? visibleIds : PROJECTS.map((p) => p.id));
 
-  function caseHTML(p) {
+  function caseHTML(p, next) {
     const list = (arr) => `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
-    const block = (h, body) => `<div class="cs__block"><h4>${esc(h)}</h4>${body}</div>`;
+    const block = (h, body) => `<div class="cs-block"><h4>${esc(h)}</h4>${body}</div>`;
     const P = (t) => `<p>${esc(t)}</p>`;
+    const r = p.cover.ratio; const shape = ratioNum(r) < 0.9 ? 'tall' : ratioNum(r) < 1.2 ? 'square' : 'wide';
+    const [cw, ch] = SIZE[r];
+    const sec = (id, title, note, body) => `<section class="cs-sec" aria-labelledby="cs-${id}"><div class="cs-wrap">
+      <div class="cs-sec__head"><h3 class="cs-sec__title" id="cs-${id}">${esc(title)}</h3>${note ? `<p class="cs-sec__note">${esc(note)}</p>` : ''}</div>${body}</div></section>`;
+    let v = 1;
     return `<div class="cs">
-      <header class="cs__head">
-        <div>
-          <span class="cs__label">${esc(p.label)}</span>
-          <h2 class="cs__title" id="case-title">${esc(p.campaign)}</h2>
-          <p class="cs__sub">${esc(p.brand)}, a fictional ${esc(p.industry.toLowerCase())} brand. ${esc(p.overview)}</p>
+      <header class="cs-hero">
+        <div class="cs-hero__bg" style="background-image:url('${esc(p.cover.src)}')" aria-hidden="true"></div>
+        <div class="cs-wrap">
+          <p class="cs-tag">${esc(p.label)}</p>
+          <h2 class="cs-title" id="case-title">${esc(p.brand)}: ${esc(p.campaign)}</h2>
+          <p class="cs-sub">${esc(p.overview)}</p>
+          <dl class="cs-facts">
+            <div><dt>Brand</dt><dd>${esc(p.brand)} (fictional)</dd></div>
+            <div><dt>Product</dt><dd>${esc(p.product)}</dd></div>
+            <div><dt>Industry</dt><dd>${esc(p.industry)}</dd></div>
+            <div><dt>Formats</dt><dd>${esc(cap1(listJoin(formats(p))))}</dd></div>
+            <div><dt>Objective</dt><dd>${esc(p.objective)}</dd></div>
+          </dl>
+          <p class="notice">This is a self-initiated concept project for a fictional brand. The challenge, audience and test plan are hypothetical. These ads have not run, so there are no performance results.</p>
         </div>
-        <button class="cs__cover" type="button" data-view="0" aria-label="Open cover image full screen"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt)}"></button>
       </header>
-      <dl class="cs__facts">
-        <div><dt>Brand</dt><dd>${esc(p.brand)} (fictional)</dd></div>
-        <div><dt>Product</dt><dd>${esc(p.product)}</dd></div>
-        <div><dt>Industry</dt><dd>${esc(p.industry)}</dd></div>
-        <div><dt>Categories</dt><dd>${esc(p.categories.map(catLabel).join(', '))}</dd></div>
-        <div><dt>Objective</dt><dd>${esc(p.objective)}</dd></div>
-      </dl>
-      <p class="notice">This is a self-initiated concept project for a fictional brand. The challenge, audience and test plan are hypothetical, and these ads have not run, so there are no performance results to report.</p>
 
-      <section class="cs__part" aria-labelledby="cs-brief">
-        <h3 class="cs__part-title" id="cs-brief">The brief</h3>
-        <div class="cs__grid">
-          ${block('Brief', P(p.brief))}
-          ${block('Brand intro', P(p.brandIntro) + `<div class="swatches" aria-label="Brand palette">${p.identity.palette.map((c) => `<span style="background:${esc(c)}" title="${esc(c)}"></span>`).join('')}</div><p style="margin-top:.6rem">Type: ${esc(p.identity.type)}. Voice: ${esc(p.identity.voice)}.</p>`)}
-          ${block('Hypothetical challenge', P(p.challenge))}
-          ${block('Target customer', P(p.targetCustomer))}
-          ${block('Pain points', list(p.painPoints))}
-          ${block('Deliverables', list(p.deliverables))}
+      ${sec('challenge', 'Challenge', '', `<div class="cs-cols">${block('The brief', P(p.brief))}${block('The challenge', P(p.challenge))}</div>`)}
+
+      ${sec('audience', 'Audience insight', '', `<div class="cs-cols">${block('Target customer', P(p.targetCustomer))}${block('Pain points', list(p.painPoints))}</div>`)}
+
+      ${sec('strategy', 'Creative strategy', 'Hypotheses and choices, written before any testing.', `<div class="cs-cols">
+        ${block('Hypothesis', P(p.hypothesis))}${block('Angle', P(p.angle))}${block('Hook', P(p.hook))}${block('Visual direction', P(p.visualDirection))}
+        ${block('Brand identity', P(p.brandIntro) + `<div class="swatches" role="img" aria-label="Brand palette: ${esc(p.identity.palette.join(', '))}">${p.identity.palette.map((c) => `<span style="background:${esc(c)}"></span>`).join('')}</div>` + P(`Type: ${p.identity.type}. Voice: ${p.identity.voice}.`))}
+      </div>`)}
+
+      ${sec('main', 'Main advertisement', '', `<div class="cs-main cs-main--${shape}">
+        <div><button class="cs-main__art" type="button" data-view="0" aria-label="Open the main ${esc(p.brand)} ad full screen"><img src="${esc(p.cover.src)}" alt="${esc(p.cover.alt)}" width="${cw}" height="${ch}" decoding="async"></button>
+        <p class="cs-main__cap">${esc(r)} for ${esc(PLACEMENT[r] || '')}. Select the image to view full resolution.</p></div>
+        <div class="adcopy">
+          <p><strong>Headline</strong>${esc(p.copy.headline)}</p>
+          <p><strong>Primary text</strong>${esc(p.copy.primary)}</p>
+          <p><strong>Description</strong>${esc(p.copy.description)}</p>
+          <p><strong>Call to action</strong>${esc(p.cta)}</p>
         </div>
-      </section>
+      </div>`)}
 
-      <section class="cs__part" aria-labelledby="cs-plan">
-        <h3 class="cs__part-title" id="cs-plan">The creative plan</h3>
-        <p class="cs__part-note">Hypotheses and choices, written before any testing.</p>
-        <div class="cs__grid">
-          ${block('Hypothesis', P(p.hypothesis))}
-          ${block('Angle', P(p.angle))}
-          ${block('Hook', P(p.hook))}
-          ${block('Visual direction', P(p.visualDirection))}
-        </div>
-        <div style="margin-top:2rem">
-          <div class="adcopy">
-            <p><strong>Headline</strong>${esc(p.copy.headline)}</p>
-            <p><strong>Primary text</strong>${esc(p.copy.primary)}</p>
-            <p><strong>Description</strong>${esc(p.copy.description)}</p>
-            <p style="margin:0"><strong>Call to action</strong>${esc(p.cta)}</p>
-          </div>
-        </div>
-      </section>
+      ${sec('variations', 'Creative variations', 'Each variation is designed for testing one change: the hook, the angle or the placement.', `<div class="variations">
+        ${p.variations.map((x) => { const [w, h] = SIZE[x.ratio]; return `<div class="variation"><button type="button" data-view="${v++}" aria-label="Open ${esc(x.name)} full screen"><img src="${esc(x.src)}" alt="${esc(x.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button><h4>${esc(x.name)}, ${esc(x.ratio)}</h4><p>${esc(x.hook)}</p></div>`; }).join('')}
+      </div>`)}
 
-      <section class="cs__part" aria-labelledby="cs-var">
-        <h3 class="cs__part-title" id="cs-var">Variations</h3>
-        <p class="cs__part-note">Each variation is designed for testing one change: the hook, the angle or the placement.</p>
-        <div class="variations">
-          ${p.variations.map((v, i) => `<div class="variation"><button type="button" data-view="${i + 1}" aria-label="Open ${esc(v.name)} full screen"><img src="${esc(v.src)}" alt="${esc(v.alt)}" loading="lazy"></button><h5>${esc(v.name)}, ${esc(v.ratio)}</h5><p>${esc(v.hook)}</p></div>`).join('')}
-        </div>
-      </section>
+      ${p.storyboard ? sec('sb', 'Video storyboard', 'Planning frames for a 15-second 9:16 video. This is a storyboard, not a produced video.', `<div class="storyboard-img"><button type="button" data-view="${v++}" aria-label="Open the ${esc(p.brand)} storyboard full screen"><img src="${esc(p.storyboard.src)}" alt="${esc(p.storyboard.alt)}" width="1920" height="1080" loading="lazy" decoding="async"></button></div>`) : ''}
 
-      ${p.storyboard ? `<section class="cs__part storyboard" aria-labelledby="cs-sb">
-        <h3 class="cs__part-title" id="cs-sb">Video storyboard</h3>
-        <p class="cs__part-note">A planning board for a 15-second video. It is not a produced video.</p>
-        <button type="button" data-view="${p.variations.length + 1}" aria-label="Open storyboard full screen"><img src="${esc(p.storyboard.src)}" alt="${esc(p.storyboard.alt)}" loading="lazy"></button>
-      </section>` : ''}
-
-      <section class="cs__part" aria-labelledby="cs-test">
-        <h3 class="cs__part-title" id="cs-test">A/B test plan</h3>
-        <p class="cs__part-note">How the variations would be tested if this campaign ran.</p>
-        <div class="table-wrap"><table class="abtable">
+      ${sec('test', 'Proposed A/B testing approach', 'How the variations would be tested if this campaign ran. These are planned measurements, not results.', `<div class="table-wrap"><table class="abtable">
           <thead><tr><th scope="col">Variable</th><th scope="col">Version A</th><th scope="col">Version B</th><th scope="col">Measured by</th></tr></thead>
           <tbody>${p.abTests.map((t) => `<tr><td>${esc(t.variable)}</td><td>${esc(t.a)}</td><td>${esc(t.b)}</td><td>${esc(t.measure)}</td></tr>`).join('')}</tbody>
         </table></div>
-      </section>
+        <ul class="metrics" aria-label="Metrics I would track">${p.intendedMetrics.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`)}
 
-      <section class="cs__part" aria-labelledby="cs-metrics">
-        <h3 class="cs__part-title" id="cs-metrics">Intended metrics</h3>
-        <p class="cs__part-note">What I would track. These are planned measurements, not results.</p>
-        <div class="cs__block">${list(p.intendedMetrics)}</div>
-      </section>
+      <section class="cs-sec" aria-label="Start a similar project"><div class="cs-wrap">
+        <div class="cs-cta">
+          <div><h3>Create something like this for my brand.</h3><p>Tell me about your product. I'll note that you're asking about the ${esc(p.brand)} campaign so we start from the right reference.</p></div>
+          <a class="btn" href="#contact" data-case-inquire>Create something like this for my brand</a>
+        </div>
+      </div></section>
 
-      <div class="cs__end">
-        <a class="btn btn--accent" href="#contact" data-case-contact>Let's Work Together</a>
-        <button class="btn btn--ghost" type="button" data-case-next2>Next project</button>
-      </div>
+      ${next ? `<section class="cs-sec" aria-label="Next campaign"><div class="cs-wrap">
+        <button class="cs-next" type="button" data-case-goto="${esc(next.id)}">
+          <img src="${esc((next.hero || next.cover).src)}" alt="" width="96" height="120" loading="lazy" decoding="async">
+          <span><span class="cs-next__label">Next campaign</span><span class="cs-next__name">${esc(next.brand)}: ${esc(next.campaign)}</span></span>
+          <span class="cs-next__arrow" aria-hidden="true">Next</span>
+        </button>
+      </div></section>` : ''}
     </div>`;
   }
 
   function viewList(p) {
-    const l = [{ src: p.cover.full || p.cover.src, alt: p.cover.alt, caption: `${p.brand}: cover` }];
-    p.variations.forEach((v) => l.push({ src: v.full || v.src, alt: v.alt, caption: `${p.brand}: ${v.name}, ${v.ratio}` }));
+    const l = [{ src: p.cover.full || p.cover.src, alt: p.cover.alt, caption: `${p.brand}: main ad, ${p.cover.ratio}` }];
+    p.variations.forEach((x) => l.push({ src: x.full || x.src, alt: x.alt, caption: `${p.brand}: ${x.name}, ${x.ratio}` }));
     if (p.storyboard) l.push({ src: p.storyboard.src, alt: p.storyboard.alt, caption: `${p.brand}: storyboard, not a produced video` });
     return l;
   }
 
   function renderCase(id) {
     const p = PROJECTS.find((x) => x.id === id); if (!p) return false;
-    caseId = id; caseBody.innerHTML = caseHTML(p); caseBody.scrollTop = 0;
-    const list = caseList(); const i = list.indexOf(id);
-    $('[data-case-count]').textContent = `Project ${i + 1} of ${list.length}`;
-    const multi = list.length > 1;
+    const list = caseList(); let i = list.indexOf(id);
+    if (i < 0) { visibleIds = PROJECTS.map((x) => x.id); i = PROJECTS.indexOf(p); }
+    const l2 = caseList(); const multi = l2.length > 1;
+    const next = multi ? PROJECTS.find((x) => x.id === l2[(i + 1) % l2.length]) : null;
+    caseId = id; caseBody.innerHTML = caseHTML(p, next); caseBody.scrollTop = 0;
+    if (!reduced.matches) { caseBody.classList.remove('is-switching'); void caseBody.offsetWidth; caseBody.classList.add('is-switching'); }
+    $('[data-case-count]').textContent = `Campaign ${i + 1} of ${l2.length}`;
     $('[data-case-prev]').disabled = !multi; $('[data-case-next]').disabled = !multi;
-    const n2 = $('[data-case-next2]', caseBody); if (n2) { n2.hidden = !multi; n2.addEventListener('click', () => stepCase(1)); }
     $$('[data-view]', caseBody).forEach((b) => b.addEventListener('click', () => openViewer(viewList(p), +b.dataset.view, b)));
-    $('[data-case-contact]', caseBody).addEventListener('click', () => caseDlg.close());
+    const go = $('[data-case-goto]', caseBody); if (go) go.addEventListener('click', () => stepCase(1));
+    $('[data-case-inquire]', caseBody).addEventListener('click', () => {
+      caseDlg.close();
+      prefillInquiry({ serviceId: CAT_SERVICE[p.categories[0]], campaign: `${p.brand}, ${p.campaign}` });
+    });
     history.replaceState(null, '', '#work/' + id);
     return true;
   }
   function openCase(id, trigger) {
-    if (!renderCase(id)) return;
+    if (!caseDlg || !renderCase(id)) return;
     caseReturn = trigger || null;
     if (!caseDlg.open) caseDlg.showModal();
     document.body.style.overflow = 'hidden';
@@ -375,8 +355,8 @@
     caseDlg.addEventListener('close', () => {
       document.body.style.overflow = '';
       if (location.hash.startsWith('#work/')) history.replaceState(null, '', '#work');
-      const back = $(`.card[data-id="${caseId}"]:not([hidden]) .card__open`) || caseReturn;
-      if (back && back.isConnected) back.focus();
+      const back = caseReturn && caseReturn.isConnected && caseReturn.offsetParent ? caseReturn : $(`.card[data-id="${caseId}"]:not([hidden]) .card__cta`);
+      if (back && !back.closest('[data-case]')) back.focus();
     });
     caseDlg.addEventListener('keydown', (e) => {
       if (viewer && viewer.open) return;
@@ -384,29 +364,126 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); stepCase(1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); stepCase(-1); }
     });
-    swipe(caseBody, () => stepCase(1), () => stepCase(-1));
-    const fromHash = () => { const m = location.hash.match(/^#work\/([\w-]+)/); if (m) openCase(m[1]); };
+    const fromHash = () => { const m = location.hash.match(/^#work\/([\w-]+)/); if (m && PROJECTS.some((p) => p.id === m[1])) openCase(m[1]); };
     fromHash(); addEventListener('hashchange', fromHash);
+  }
+
+  /* ---------- creative breakdown ---------- */
+  const bdEl = $('[data-breakdown]');
+  const bdProject = PROJECTS.find((p) => Array.isArray(p.breakdown) && p.breakdown.length);
+  if (bdEl && bdProject) {
+    const B = bdProject.breakdown; const letters = 'ABCDEFG';
+    bdEl.innerHTML = `<div class="bd__tabs" role="tablist" aria-label="${esc(bdProject.brand)} marketing angles">
+        ${B.map((b, i) => `<button class="bd__tab" type="button" role="tab" id="bd-tab-${i}" aria-controls="bd-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span>${letters[i]}.</span>${esc(b.label)}</button>`).join('')}
+      </div>
+      ${B.map((b, i) => { const [w, h] = SIZE[b.ratio] || SIZE['4:5']; return `<div class="bd__panel" role="tabpanel" id="bd-panel-${i}" aria-labelledby="bd-tab-${i}" tabindex="0"${i === 0 ? '' : ' hidden'}>
+        <button class="bd__media" type="button" data-bd-view="${i}" aria-label="Open the ${esc(b.label.toLowerCase())} ad full screen"><img src="${esc(b.src)}" alt="${esc(b.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>
+        <div>
+          <dl class="bd__facts">
+            <div class="bd__fact bd__fact--wide bd__fact--lead"><dt>Marketing angle: ${esc(b.label)}</dt><dd>${esc(b.angle)}</dd></div>
+            <div class="bd__fact"><dt>Target customer</dt><dd>${esc(b.customer)}</dd></div>
+            <div class="bd__fact"><dt>Customer pain point</dt><dd>${esc(b.pain)}</dd></div>
+            <div class="bd__fact"><dt>Advertising hook</dt><dd>${esc(b.hook)}</dd></div>
+            <div class="bd__fact"><dt>Creative rationale</dt><dd>${esc(b.rationale)}</dd></div>
+            <div class="bd__fact bd__fact--wide bd__fact--metric"><dt>Proposed testing metric</dt><dd>${esc(b.metric)}</dd></div>
+          </dl>
+          <p class="bd__note">A planned test for a fictional brand. These ads have not run, so there are no results to report.</p>
+        </div>
+      </div>`; }).join('')}`;
+    const tabs = $$('[role="tab"]', bdEl); const panels = $$('[role="tabpanel"]', bdEl);
+    const select = (n) => {
+      tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+      panels.forEach((p, i) => { p.hidden = i !== n; p.classList.toggle('is-entering', i === n && !reduced.matches); });
+    };
+    $('.bd__tabs', bdEl).addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(tabs.indexOf(t)); });
+    tabKeys($('.bd__tabs', bdEl), select);
+    const bdList = B.map((b) => ({ src: b.full || b.src, alt: b.alt, caption: `${bdProject.brand}: ${b.label} angle, ${b.ratio}` }));
+    bdEl.addEventListener('click', (e) => { const m = e.target.closest('[data-bd-view]'); if (m) openViewer(bdList, +m.dataset.bdView, m); });
+  }
+
+  /* ---------- creative storyboards ---------- */
+  const boardsEl = $('[data-boards]'); const reel = $('[data-reel]');
+  if (reel && SITE.showreel && SITE.showreel.src) {
+    reel.hidden = false;
+    reel.innerHTML = `<video controls playsinline preload="metadata" ${SITE.showreel.poster ? `poster="${esc(SITE.showreel.poster)}"` : ''}><source src="${esc(SITE.showreel.src)}"></video>`;
+  }
+  const boardProjects = PROJECTS.filter((p) => p.storyboard && Array.isArray(p.storyboard.scenes));
+  if (boardsEl && boardProjects.length) {
+    // Each storyboard SVG is 1920×1080 with six 270×480 panels, 306 px apart, starting at x=60, y=190.
+    const frameSVG = (p, n, label) => `<svg viewBox="${60 + (n - 1) * 306} 190 270 480" width="270" height="480" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true" focusable="false"'}><image href="${esc(p.storyboard.src)}" width="1920" height="1080"/></svg>`;
+    boardsEl.innerHTML = `<div class="sb__tabs" role="tablist" aria-label="Choose a storyboard">
+        ${boardProjects.map((p, i) => `<button class="sb__tab" type="button" role="tab" id="sb-tab-${i}" aria-controls="sb-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(p.brand)}</button>`).join('')}
+      </div>
+      ${boardProjects.map((p, i) => `<div class="sb__panel" role="tabpanel" id="sb-panel-${i}" aria-labelledby="sb-tab-${i}" data-sb="${i}"${i === 0 ? '' : ' hidden'}>
+        <dl class="sb__meta">
+          <div><dt>Advertising hook</dt><dd>${esc(p.storyboard.hook)}</dd></div>
+          <div><dt>Final call to action</dt><dd>${esc(p.storyboard.cta)}</dd></div>
+          <div><dt>Length and format</dt><dd>${esc(p.storyboard.length || '15 seconds, 9:16')}</dd></div>
+          <div><dt class="sr-only">Status</dt><dd class="sb__flag">Storyboard, not a produced video</dd></div>
+        </dl>
+        <div class="sb__body">
+          <div class="sb__frames" role="tablist" aria-label="${esc(p.brand)} scenes">
+            ${p.storyboard.scenes.map((s, k) => `<button class="sb__frame" type="button" role="tab" aria-selected="${k === 0}" tabindex="${k === 0 ? 0 : -1}" aria-controls="sb-scene-${i}" data-scene="${k}">${frameSVG(p, s.frame, '')}<span>Scene ${k + 1}, ${esc(s.time)}</span></button>`).join('')}
+          </div>
+          <div class="sb__scene" id="sb-scene-${i}" role="tabpanel" aria-live="polite" data-scene-view></div>
+        </div>
+      </div>`).join('')}`;
+
+    const renderScene = (panel, p, k) => {
+      const s = p.storyboard.scenes[k]; const total = p.storyboard.scenes.length;
+      $$('.sb__frame', panel).forEach((f, j) => { f.setAttribute('aria-selected', String(j === k)); f.tabIndex = j === k ? 0 : -1; });
+      const view = $('[data-scene-view]', panel);
+      view.innerHTML = `<div class="sb__scene-art${reduced.matches ? '' : ' is-entering'}">${frameSVG(p, s.frame, `${p.brand} storyboard frame ${k + 1}: ${s.action}`)}</div>
+        <div>
+          <div class="sb__scene-head"><span class="sb__scene-num">Scene ${k + 1} of ${total}</span><span class="sb__scene-time">${esc(s.time)}</span></div>
+          <p class="sb__scene-action">${esc(s.action)}</p>
+          <dl class="sb__details">
+            <div><dt>Camera direction</dt><dd>${esc(s.camera)}</dd></div>
+            <div><dt>On-screen text</dt><dd>${s.onScreen ? esc(s.onScreen) : 'None'}</dd></div>
+            <div><dt>Audio direction</dt><dd>${esc(s.audio)}</dd></div>
+            <div><dt>Duration</dt><dd>${esc(s.time.replace('s', ' seconds').replace('–', ' to '))}</dd></div>
+          </dl>
+          <div class="sb__nav">
+            <button class="icon-btn" type="button" data-scene-step="-1" ${k === 0 ? 'disabled' : ''}>Previous scene</button>
+            <button class="icon-btn" type="button" data-scene-step="1" ${k === total - 1 ? 'disabled' : ''}>Next scene</button>
+          </div>
+        </div>`;
+      panel.dataset.k = k;
+    };
+    $$('.sb__panel', boardsEl).forEach((panel) => {
+      const p = boardProjects[+panel.dataset.sb]; renderScene(panel, p, 0);
+      const frames = $('.sb__frames', panel);
+      frames.addEventListener('click', (e) => { const f = e.target.closest('[data-scene]'); if (f) renderScene(panel, p, +f.dataset.scene); });
+      tabKeys(frames, (n) => renderScene(panel, p, n));
+      panel.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-scene-step]'); if (!b) return;
+        const n = Math.min(Math.max(+panel.dataset.k + +b.dataset.sceneStep, 0), p.storyboard.scenes.length - 1);
+        renderScene(panel, p, n);
+        const again = $(`[data-scene-step="${b.dataset.sceneStep}"]`, panel);
+        (again && !again.disabled ? again : $(`.sb__frame[data-scene="${n}"]`, panel)).focus();
+      });
+    });
+    const sbTabs = $$('.sb__tabs [role="tab"]', boardsEl); const sbPanels = $$('.sb__panel', boardsEl);
+    const selectBoard = (n) => { sbTabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; }); sbPanels.forEach((p, i) => { p.hidden = i !== n; }); };
+    $('.sb__tabs', boardsEl).addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) selectBoard(sbTabs.indexOf(t)); });
+    tabKeys($('.sb__tabs', boardsEl), selectBoard);
   }
 
   /* ---------- services ---------- */
   const servicesEl = $('[data-services]');
   if (servicesEl && SITE.services) {
     servicesEl.innerHTML = SITE.services.map((s, i) => `<article class="service reveal">
-      <span class="service__num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="service__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
       <div><h3 class="service__title">${esc(s.title)}</h3><p class="service__summary">${esc(s.summary)}</p></div>
       <div><ul class="service__list">${s.deliverables.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
         <a class="btn btn--ghost btn--sm" href="#contact" data-pick-service="${esc(s.id)}">Ask about ${esc(s.title.toLowerCase())}</a></div>
-      <div class="service__img"><img src="${esc(s.example)}" alt="${esc(s.exampleAlt)}" loading="lazy" decoding="async"></div>
+      <div class="service__img"><img src="${esc(s.example)}" alt="${esc(s.exampleAlt)}" width="1080" height="1350" loading="lazy" decoding="async"></div>
     </article>`).join('');
   }
 
   /* ---------- tools ---------- */
-  const tUsing = $('[data-tools-using]'); const tExp = $('[data-tools-exploring]');
-  if (SITE.tools) {
-    if (tUsing) tUsing.innerHTML = SITE.tools.using.map((t) => `<li>${esc(t)}</li>`).join('');
-    if (tExp) tExp.innerHTML = SITE.tools.exploring.map((t) => `<li>${esc(t)}</li>`).join('');
-  }
+  const toolsEl = $('[data-tools]');
+  if (toolsEl && Array.isArray(SITE.tools) && SITE.tools.length) toolsEl.textContent = listJoin(SITE.tools);
 
   /* ---------- packages ---------- */
   const pkgEl = $('[data-packages]');
@@ -436,7 +513,7 @@
       else {
         qa.classList.remove('is-open');
         const hide = () => { if (btn.getAttribute('aria-expanded') === 'false') panel.hidden = true; };
-        if (reduced.matches) hide(); else setTimeout(hide, 400);
+        if (reduced.matches) hide(); else setTimeout(hide, 350);
       }
     });
   }
@@ -448,9 +525,28 @@
   /* ---------- contact form ---------- */
   const form = $('[data-form]');
   const serviceSel = $('[data-service-select]');
+  const ctxBox = $('[data-form-context]'); const ctxText = $('[data-form-context-text]'); const ctxInput = $('[data-form-campaign]');
   if (serviceSel && SITE.services) {
     serviceSel.insertAdjacentHTML('beforeend', SITE.services.map((s) => `<option value="${esc(s.title)}">${esc(s.title)}</option>`).join('') + '<option value="Not sure yet">Not sure yet</option>');
   }
+  function setContext(text) {
+    if (!ctxBox) return;
+    ctxInput.value = text || ''; ctxText.textContent = text || ''; ctxBox.hidden = !text;
+  }
+  function prefillInquiry({ serviceId, campaign }) {
+    const svc = (SITE.services || []).find((x) => x.id === serviceId);
+    if (svc && serviceSel) { serviceSel.value = svc.title; serviceSel.setAttribute('aria-invalid', 'false'); const er = $('#f-service-err'); if (er) er.textContent = ''; }
+    setContext(campaign);
+    const msg = $('#f-message');
+    if (msg && !msg.value.trim()) msg.value = `I'd like ads similar to the ${campaign} concept for my brand. `;
+    const target = $('#contact');
+    if (target) {
+      target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', '#contact');
+      setTimeout(() => { const n = $('#f-name'); if (n) n.focus({ preventScroll: true }); }, reduced.matches ? 0 : 450);
+    }
+  }
+  if (ctxBox) $('[data-form-context-clear]').addEventListener('click', () => { setContext(''); $('#f-name').focus(); });
   document.addEventListener('click', (e) => {
     const s = e.target.closest('[data-pick-service]');
     if (s && serviceSel) { const svc = SITE.services.find((x) => x.id === s.dataset.pickService); if (svc) serviceSel.value = svc.title; }
@@ -459,27 +555,46 @@
   });
 
   if (form) {
-    const endpoint = (SITE.formEndpoint || '').trim();
-    const note = $('[data-form-note]'); const result = $('[data-form-result]'); const summary = $('[data-form-summary]');
-    note.textContent = endpoint ? 'Your message is sent through a secure form service.' : 'This opens your email app with your message filled in. Nothing is sent until you press send there.';
+    const cfg = SITE.form || {};
+    const provider = cfg.provider === 'web3forms' && cfg.web3formsKey ? 'web3forms' : cfg.provider === 'formspree' && cfg.formspreeId ? 'formspree' : '';
+    const note = $('[data-form-note]'); const result = $('[data-form-result]'); const summary = $('[data-form-summary]'); const submitBtn = $('[data-submit]');
+    const btnLabel = provider ? 'Send inquiry' : 'Open in my email app';
+    submitBtn.textContent = btnLabel;
+    note.textContent = provider ? 'Sent securely through a form service. I reply by email.' : 'This opens your email app with your message filled in. Nothing is sent until you press send there.';
     const fields = {
-      name: { el: $('#f-name'), check: (v) => (v.trim() ? '' : 'Enter your name.') },
+      name: { el: $('#f-name'), check: (v) => (v.trim().length >= 2 ? '' : 'Enter your name.') },
       email: { el: $('#f-email'), check: (v) => (!v.trim() ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter an email address like name@company.com.') },
-      website: { el: $('#f-website'), check: (v) => { if (!v.trim()) return ''; try { const u = new URL(/^https?:\/\//i.test(v.trim()) ? v.trim() : 'https://' + v.trim()); return u.hostname.includes('.') ? '' : 'Enter a website address like brand.com.'; } catch (e) { return 'Enter a website address like brand.com.'; } } },
       service: { el: $('#f-service'), check: (v) => (v ? '' : 'Choose a service, or "Not sure yet".') },
-      message: { el: $('#f-message'), check: (v) => (v.trim().length >= 20 ? '' : 'Tell me a little about the project (at least 20 characters).') },
+      message: { el: $('#f-message'), check: (v) => (v.trim().length >= 20 ? '' : `Tell me a little more about the project (at least 20 characters, ${v.trim().length} so far).`) },
     };
-    let submitted = false;
+    let submitted = false; let sending = false;
     const validate = (key) => {
       const f = fields[key]; const msg = f.check(f.el.value); const err = $('#' + f.el.id + '-err');
-      f.el.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (err) err.textContent = msg; return msg;
+      f.el.setAttribute('aria-invalid', msg ? 'true' : 'false'); f.el.classList.toggle('is-valid', !msg);
+      if (err) err.textContent = msg; return msg;
     };
     Object.keys(fields).forEach((k) => {
-      fields[k].el.addEventListener('blur', () => { if (submitted || fields[k].el.value) validate(k); });
-      fields[k].el.addEventListener('input', () => { if (fields[k].el.getAttribute('aria-invalid') === 'true') validate(k); });
+      const el = fields[k].el;
+      // Skip blur checks when focus moves to the submit button: submit validates anyway, and an error
+      // appearing mid-click would shift the button away from the pointer.
+      el.addEventListener('blur', (e) => { if (e.relatedTarget === submitBtn) return; if (submitted || el.value) validate(k); });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') validate(k); });
+      el.addEventListener('change', () => { if (submitted) validate(k); });
     });
+    const busy = (on) => {
+      sending = on; submitBtn.disabled = on; form.setAttribute('aria-busy', String(on));
+      submitBtn.innerHTML = on ? '<span class="spinner" aria-hidden="true"></span>Sending…' : esc(btnLabel);
+    };
+    const showResult = (kind, html) => { result.className = 'form__result is-' + kind; result.innerHTML = html; result.focus(); };
+    const mailHref = (data) => {
+      const subject = `Project inquiry: ${data.service} (${data.name})`;
+      const body = [`Name: ${data.name}`, `Email: ${data.email}`, `Service: ${data.service}`, data.budget && `Budget: ${data.budget}`, data.campaign && `Reference campaign: ${data.campaign}`].filter(Boolean).join('\n') + '\n\n' + data.message;
+      return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+
     form.addEventListener('submit', async (e) => {
-      e.preventDefault(); submitted = true; result.textContent = ''; result.className = 'form__result';
+      e.preventDefault(); if (sending) return;
+      submitted = true; result.textContent = ''; result.className = 'form__result';
       const errors = Object.keys(fields).map((k) => [k, validate(k)]).filter(([, m]) => m);
       if (errors.length) {
         summary.hidden = false;
@@ -489,27 +604,43 @@
       }
       summary.hidden = true; summary.innerHTML = '';
       const data = Object.fromEntries(new FormData(form).entries());
-      if (endpoint) {
-        const btn = $('[data-submit]'); btn.disabled = true; btn.textContent = 'Sending…';
-        try {
-          const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-          if (!res.ok) throw new Error('status ' + res.status);
-          form.reset(); submitted = false;
-          result.className = 'form__result is-info'; result.textContent = 'Message sent. I will reply by email.';
-        } catch (err) {
-          result.className = 'form__result is-error';
-          result.innerHTML = `Your message was not sent. Please email me directly at <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.`;
-        } finally { btn.disabled = false; btn.textContent = 'Send message'; result.focus(); }
+      const trap = data.hp_website; delete data.hp_website;
+
+      if (!provider) {
+        // mailto fallback: hand the message to the visitor's email app. We cannot know if it was sent.
+        const link = document.createElement('a'); link.href = mailHref(data); link.hidden = true; document.body.appendChild(link); link.click(); link.remove();
+        showResult('info', `<p>Your email app should now open with the message ready. <strong>Nothing has been sent yet</strong>: press send in your email app.</p><p>If nothing opened, email <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> or use the Copy email button.</p>`);
         return;
       }
-      // mailto fallback: hand the message to the visitor's email app. We cannot know if it was sent.
-      const subject = `Project inquiry: ${data.service} (${data.name})`;
-      const body = [`Name: ${data.name}`, `Email: ${data.email}`, data.company && `Company: ${data.company}`, data.website && `Website: ${data.website}`, `Service: ${data.service}`, data.budget && `Budget: ${data.budget}`].filter(Boolean).join('\n') + '\n\n' + data.message;
-      const href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      const link = document.createElement('a'); link.href = href; link.hidden = true; link.dataset.mailto = ''; document.body.appendChild(link); link.click(); link.remove();
-      result.className = 'form__result is-info';
-      result.innerHTML = `Your email app should now open with the message ready. <strong>Nothing has been sent yet</strong>: press send in your email app. If nothing opened, email <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> or use the Copy email button.`;
-      result.focus();
+      if (trap) { // spam trap filled: do not send, and do not claim success
+        showResult('error', `<p>Your message could not be sent. Please email <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.</p>`);
+        return;
+      }
+
+      busy(true);
+      const subject = `Project inquiry: ${data.service}${data.campaign ? ' (re ' + data.campaign + ')' : ''}`;
+      try {
+        let ok = false;
+        if (provider === 'web3forms') {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ access_key: cfg.web3formsKey, subject, from_name: 'ViN Creative portfolio', botcheck: '', ...data }),
+          });
+          const json = await res.json().catch(() => ({}));
+          ok = res.ok && json.success === true;
+        } else {
+          const fd = new FormData(); Object.entries(data).forEach(([k, v]) => fd.append(k, v)); fd.append('_subject', subject); fd.append('_gotcha', '');
+          const res = await fetch('https://formspree.io/f/' + encodeURIComponent(cfg.formspreeId), { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+          const json = await res.json().catch(() => ({}));
+          ok = res.ok && json.ok !== false;
+        }
+        if (!ok) throw new Error('not confirmed');
+        form.reset(); setContext(''); submitted = false;
+        Object.values(fields).forEach((f) => { f.el.removeAttribute('aria-invalid'); f.el.classList.remove('is-valid'); });
+        showResult('success', `<p><strong>Message sent.</strong> Thanks, ${esc(data.name.split(' ')[0])}. I'll reply to ${esc(data.email)} by email.</p>`);
+      } catch (err) {
+        showResult('error', `<p><strong>Your message was not sent.</strong> Your details are still in the form, so you can try again.</p><p>If it keeps failing, <a href="${esc(mailHref(data))}">open it in your email app</a> or email <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.</p>`);
+      } finally { busy(false); }
     });
   }
 
@@ -525,33 +656,12 @@
     setTimeout(() => { copyStatus.textContent = ''; }, 5000);
   });
 
-  /* ---------- process steps ---------- */
-  const steps = $$('[data-step]'); const idxItems = $$('[data-step-link]');
-  if (steps.length) {
-    const setStep = (n) => { steps.forEach((s) => s.classList.toggle('is-active', s.dataset.step === n)); idxItems.forEach((l) => l.classList.toggle('is-active', l.dataset.stepLink === n)); };
-    const pick = () => { let n = '1'; steps.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.55) n = s.dataset.step; }); setStep(n); };
-    addEventListener('scroll', () => requestAnimationFrame(pick), { passive: true }); pick();
-  }
-
-  /* ---------- reveals ---------- */
-  $$('.section-head, .about__copy, .about__portrait, .tools, .contact__intro, .form, .faq__list').forEach((el) => el.classList.add('reveal'));
+  /* ---------- reveals (added here, so content stays visible if this script never runs) ---------- */
+  $$('.section-head, .about__copy, .about__portrait, .contact__intro, .form, .faq__list, .bd, .sb, .steps').forEach((el) => el.classList.add('reveal'));
   if ('IntersectionObserver' in window && !reduced.matches) {
-    const rio = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    const rio = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
     $$('.reveal').forEach((el) => rio.observe(el));
+    // Safety net: never leave content hidden, even if an observer never fires.
+    setTimeout(() => $$('.reveal:not(.is-in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); }), 1500);
   } else $$('.reveal').forEach((el) => el.classList.add('is-in'));
-
-  /* ---------- light parallax + magnetic buttons (desktop, motion allowed) ---------- */
-  if (!reduced.matches && feed) {
-    let ticking = false;
-    addEventListener('scroll', () => {
-      if (ticking || !desktop.matches) return; ticking = true;
-      requestAnimationFrame(() => { const y = Math.min(scrollY, innerHeight); feed.style.transform = `translateY(${y * -0.08}px)`; ticking = false; });
-    }, { passive: true });
-  }
-  if (!reduced.matches && finePointer.matches) {
-    $$('.magnetic').forEach((b) => {
-      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); const x = (e.clientX - r.left - r.width / 2) / r.width; const y = (e.clientY - r.top - r.height / 2) / r.height; b.style.transform = `translate(${x * 8}px, ${y * 8}px)`; });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    });
-  }
 })();

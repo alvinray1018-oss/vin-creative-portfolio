@@ -36,5 +36,6 @@ Canva edit links are private and are kept out of this repository and the website
 - Most imagery is stock photography, not custom product shots, so the "products" are stand-ins: the VOLTERRA lifestyle photos show different headphones from the product hero, and the BREW & CO. glasses differ from ad to ad.
 - NOIRÉ D is a mood ad with no product in it.
 - Unsplash photos come with no model releases. Check them before any paid or client use (see `docs/creative-asset-inventory.md`).
-- The "AI Product Ads" filter still tags AURELLE, VOLTERRA and NOIRÉ. Only AURELLE's imagery was made with AI; VOLTERRA and NOIRÉ use stock photos. ViN should decide whether to keep those tags.
+- Resolved in the second-stage upgrade: the "AI Product Visuals" filter now tags only AURELLE, the one brand whose imagery was made with AI.
+- Second-stage refinements (2026-12-17): AURELLE A got a soft cream panel behind its small copy and CTA, which sit over the reflective marble. VOLTERRA's secondary copy is larger and brighter on all four sizes. Both were re-exported to `originals/` and `web/`.
 - Storyboards were not redesigned in Canva.

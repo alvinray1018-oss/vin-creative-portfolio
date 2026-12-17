@@ -5,21 +5,27 @@
 window.SITE = {
   name: 'Alvin Ray Davis',
   brand: 'ViN Creative',
-  role: 'AI-Powered Creative Ads Specialist',
-  location: 'Based in the Philippines, working remotely worldwide',
+  role: 'Creative Advertising Specialist',
+  location: 'Based in the Philippines, available for remote work',
   email: 'alvinrayp.davis@gmail.com',
 
   // Availability badge in the hero. Set available:false to hide it.
   availability: { available: true, text: 'Open to freelance and long-term remote work' },
 
   /*
-    Contact form.
-    - Leave formEndpoint empty ("") to use the mailto: fallback (opens the visitor's email app).
-    - To receive submissions directly, create a free form at a service such as Formspree
-      and paste its endpoint, e.g. "https://formspree.io/f/abcdwxyz".
-      The page only shows "Message sent" when that service confirms it.
+    Contact form delivery. While provider is '' the form uses the mailto: fallback
+    (it opens the visitor's email app and says clearly that nothing is sent yet).
+
+    Option A, Web3Forms (recommended, free plan: 250 submissions a month):
+      1. Go to https://web3forms.com, enter alvinrayp.davis@gmail.com and create an access key.
+      2. Set provider: 'web3forms' and paste the key into web3formsKey.
+      The key is public by design; it only lets people send messages to your inbox.
+    Option B, Formspree (free plan: 50 submissions a month):
+      1. Create a form at https://formspree.io and copy its ID (the part after /f/).
+      2. Set provider: 'formspree' and paste the ID into formspreeId.
+    The page only shows "Message sent" after the service confirms the submission.
   */
-  formEndpoint: '',
+  form: { provider: '', web3formsKey: '', formspreeId: '' },
 
   // Socials: leave a url empty ("") to hide it.
   socials: [
@@ -31,8 +37,8 @@ window.SITE = {
     { label: 'VA portfolio', url: 'https://alvinray1018-oss.github.io/alvin-portfolio/' },
   ],
 
-  // Showreel. Set src to a real video file (e.g. "assets/video/showreel.mp4") to show a player.
-  // While it is null the hero shows storyboard frames, clearly labelled.
+  // Showreel. Set src to a real video file (e.g. "assets/video/showreel.mp4") to show a player
+  // above the storyboards. While it is null, only the storyboards show, clearly labelled.
   showreel: { src: null, poster: null },
 
   services: [
@@ -52,7 +58,7 @@ window.SITE = {
       id: 'ai', title: 'AI Product Advertising',
       summary: 'Product visuals and scenes made with AI tools, then checked and refined so the product stays accurate.',
       deliverables: ['Prompt sets and visual direction', 'AI-assisted product scenes', 'Manual clean-up and brand checks', 'Clear notes on which parts used AI'],
-      example: 'assets/creatives/web/noire-b.webp', exampleAlt: 'NOIRÉ product concept ad',
+      example: 'assets/creatives/web/aurelle-b.webp', exampleAlt: 'AURELLE concept ad with a product photo generated in Canva AI',
     },
     {
       id: 'ugc', title: 'UGC-Style Advertising',
@@ -87,10 +93,8 @@ window.SITE = {
       includes: ['Custom monthly production', 'Creative strategy', 'Variations for testing', 'Testing concepts each cycle', 'Ongoing support'] },
   ],
 
-  tools: {
-    using: ['Canva', 'ChatGPT', 'Claude', 'Gemini'],
-    exploring: ['CapCut', 'Google AI Studio', 'Veo', 'Photoshop', 'Premiere Pro', 'Figma', 'ElevenLabs', 'Runway'],
-  },
+  // Tools shown in the About section. List only tools you use in real work.
+  tools: ['Canva', 'ChatGPT', 'Claude', 'Gemini', 'Google Workspace', 'Microsoft Office'],
 
   faq: [
     { q: 'What types of brands do you work with?', a: 'DTC and Shopify brands, agencies that need extra creative hands, and small businesses in beauty, fitness, food and drink, tech and fashion. If you sell online and run social ads, we can talk.' },

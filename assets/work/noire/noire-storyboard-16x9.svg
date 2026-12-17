@@ -63,9 +63,9 @@
     <text x="0" y="40" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="48" letter-spacing="10" fill="#C8A25A">NOIRÉ</text>
     <line x1="-70" y1="70" x2="70" y2="70" stroke="#C8A25A" stroke-width="2"/>
     <text x="0" y="108" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="22" fill="#F1E7D0">Eau de Parfum</text></g>
-      <text x="1113" y="300" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">Oud. Pepper.</text><text x="1113" y="334" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">Amber.</text>
+      <text x="1113" y="300" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">Amber. Smoke.</text><text x="1113" y="334" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" fill="#F1E7D0">Woods.</text>
       <text x="996" y="232" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="28" fill="#F1E7D0">04</text>
-      <text x="978" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Ingredient cut:</text><text x="978" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">pepper, oud wood,</text><text x="978" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">amber resin</text>
+      <text x="978" y="716" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="1">Ingredient cut:</text><text x="978" y="746" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">amber, smoke,</text><text x="978" y="776" font-family="'Helvetica Neue',Arial,'Segoe UI',sans-serif" font-size="22" fill="#F5F5F0" opacity="0.8">warm woods</text>
     </g><g>
       <rect x="1284" y="190" width="270" height="480" rx="14" fill="#0B0A08" stroke="#F5F5F0" stroke-opacity=".25" stroke-width="2"/>
       <g transform="translate(1419 468.4) rotate(-4) scale(0.36000000000000004)">
