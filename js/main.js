@@ -329,7 +329,7 @@
       ${vids(p).length ? sec('video', vids(p).length > 1 ? 'Produced commercials' : 'Produced commercial', 'Use the player controls for sound, captions and full screen.', `<div class="cs-videos">
         ${vids(p).map((x, i) => `<figure class="cs-video cs-video--${x.ratio === '16:9' ? 'wide' : 'tall'}">
           <video controls playsinline preload="metadata"${x.poster ? ` poster="${esc(x.poster)}"` : ''} aria-label="${esc(x.title || p.brand + ' video ad ' + (i + 1))}">${vSources(x)}${x.captions ? `<track kind="captions" src="${esc(x.captions)}" srclang="${esc(x.captionsLang || 'en')}" label="${esc(x.captionsLabel || 'English')}" default>` : ''}</video>
-          <figcaption>${x.kind ? `<span class="cs-video__kind">${esc(x.kind)}</span>` : ''}${esc(x.title || 'Video ad')}${x.ratio ? `, ${esc(x.ratio)}` : ''}${x.length ? `, ${esc(x.length)}` : ''}${x.note ? `<span class="cs-video__note">${esc(x.note)}</span>` : ''}</figcaption>
+          <figcaption>${x.kind ? `<span class="cs-video__kind">${esc(x.kind)}</span>` : ''}${esc(x.title || 'Video ad')}${x.ratio ? `, ${esc(x.ratio)}` : ''}${x.length ? `, ${esc(x.length)}` : ''}${x.note ? `<span class="cs-video__note">${esc(x.note)}</span>` : ''}${x.credit ? `<span class="cs-video__note cs-video__credit">${esc(x.credit)}</span>` : ''}</figcaption>
         </figure>`).join('')}
       </div>`) : ''}
 

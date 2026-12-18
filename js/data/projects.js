@@ -15,7 +15,7 @@
   - cover.ratio / variations[].ratio: "9:16", "4:5", "1:1" or "16:9".
   - full: optional full-resolution file opened by the full-screen viewer.
   - videos: real produced video ads only. Leave it [] until the files exist; nothing video-related shows while it is empty.
-    Each item: { title, kind (e.g. 'Motion-design commercial'), note (how it was made), ratio: '9:16' or '16:9', length: '15 seconds',
+    Each item: { title, kind (e.g. 'Motion-design commercial'), note (how it was made), credit (required for CC BY music or sound), ratio: '9:16' or '16:9', length: '15 seconds',
                  sources: ['assets/video/<id>-916.webm', 'assets/video/<id>-916.mp4'],  (WebM first, MP4 as the fallback)
                  poster: 'assets/video/<id>-916.webp', captions: 'assets/video/<id>-916.vtt' }
     The first video also plays as a muted hover preview on the gallery card (mouse devices only, not with reduced motion).
@@ -289,7 +289,8 @@ window.PROJECTS = [
       { title: 'NOIRÉ: Leave Before Your Scent Does', kind: 'Motion-design commercial',
         note: 'Built from product stills: the real bottle photo is cut out and animated in layers with code-drawn light, smoke and mist. It is not filmed footage.',
         ratio: '9:16', length: '15 seconds',
-        sources: ['assets/video/noire-916.mp4'], poster: 'assets/video/noire-916.webp', captions: 'assets/video/noire-916.vtt' },
+        sources: ['assets/video/noire-916.mp4'], poster: 'assets/video/noire-916.webp', captions: 'assets/video/noire-916.vtt',
+        credit: 'Music: "The dark ages" by zero-project (Jamendo, CC BY 3.0). Sound effects by juskiddink, wangzhuokun, redafs and klankbeeld (Freesound, CC BY 4.0), plus lmr9 and ludvique (CC0). Bottle photo: Unsplash.' },
     ],
     identity: {
       palette: ['#0B0A08', '#141210', '#C8A25A', '#F1E7D0'],
