@@ -25,7 +25,7 @@ window.SITE = {
       2. Set provider: 'formspree' and paste the ID into formspreeId.
     The page only shows "Message sent" after the service confirms the submission.
   */
-  form: { provider: '', web3formsKey: '', formspreeId: '' },
+  form: { provider: 'web3forms', web3formsKey: 'dda1c596-2e50-4a89-bb2d-d58fbe4ebfe1', formspreeId: '' },
 
   // Socials: leave a url empty ("") to hide it.
   socials: [
