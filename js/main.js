@@ -326,14 +326,14 @@
         ${p.variations.map((x) => { const [w, h] = SIZE[x.ratio]; return `<div class="variation"><button type="button" data-view="${v++}" aria-label="Open ${esc(x.name)} full screen"><img src="${esc(x.src)}"${rs(x.src, w, '(min-width: 768px) 30vw, 92vw')} alt="${esc(x.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button><h4>${esc(x.name)}, ${esc(x.ratio)}</h4><p>${esc(x.hook)}</p></div>`; }).join('')}
       </div>`)}
 
-      ${vids(p).length ? sec('video', vids(p).length > 1 ? 'Video ads' : 'Video ad', 'Use the player controls for sound, captions and full screen.', `<div class="cs-videos">
+      ${vids(p).length ? sec('video', vids(p).length > 1 ? 'Produced commercials' : 'Produced commercial', 'Use the player controls for sound, captions and full screen.', `<div class="cs-videos">
         ${vids(p).map((x, i) => `<figure class="cs-video cs-video--${x.ratio === '16:9' ? 'wide' : 'tall'}">
           <video controls playsinline preload="metadata"${x.poster ? ` poster="${esc(x.poster)}"` : ''} aria-label="${esc(x.title || p.brand + ' video ad ' + (i + 1))}">${vSources(x)}${x.captions ? `<track kind="captions" src="${esc(x.captions)}" srclang="${esc(x.captionsLang || 'en')}" label="${esc(x.captionsLabel || 'English')}" default>` : ''}</video>
-          <figcaption>${esc(x.title || 'Video ad')}${x.ratio ? `, ${esc(x.ratio)}` : ''}${x.length ? `, ${esc(x.length)}` : ''}</figcaption>
+          <figcaption>${x.kind ? `<span class="cs-video__kind">${esc(x.kind)}</span>` : ''}${esc(x.title || 'Video ad')}${x.ratio ? `, ${esc(x.ratio)}` : ''}${x.length ? `, ${esc(x.length)}` : ''}${x.note ? `<span class="cs-video__note">${esc(x.note)}</span>` : ''}</figcaption>
         </figure>`).join('')}
       </div>`) : ''}
 
-      ${p.storyboard ? sec('sb', 'Video storyboard', 'Planning frames for a 15-second 9:16 video. This is a storyboard, not a produced video.', `<div class="storyboard-img"><button type="button" data-view="${v++}" aria-label="Open the ${esc(p.brand)} storyboard full screen"><img src="${esc(p.storyboard.src)}" alt="${esc(p.storyboard.alt)}" width="1920" height="1080" loading="lazy" decoding="async"></button></div>`) : ''}
+      ${p.storyboard ? sec('sb', vids(p).length ? 'Behind the scenes: storyboard' : 'Video storyboard', vids(p).length ? 'The first planning board for this concept. The produced commercial above follows a revised shot list.' : 'Planning frames for a 15-second 9:16 video. This is a storyboard, not a produced video.', `<div class="storyboard-img"><button type="button" data-view="${v++}" aria-label="Open the ${esc(p.brand)} storyboard full screen"><img src="${esc(p.storyboard.src)}" alt="${esc(p.storyboard.alt)}" width="1920" height="1080" loading="lazy" decoding="async"></button></div>`) : ''}
 
       ${sec('test', 'Proposed A/B testing approach', 'How the variations would be tested if this campaign ran. These are planned measurements, not results.', `<div class="table-wrap"><table class="abtable">
           <thead><tr><th scope="col">Variable</th><th scope="col">Version A</th><th scope="col">Version B</th><th scope="col">Measured by</th></tr></thead>

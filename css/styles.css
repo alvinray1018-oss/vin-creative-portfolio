@@ -497,6 +497,8 @@ dialog { padding: 0; border: 0; color: var(--bone); }
 .cs-video--tall { flex: 0 1 340px; }
 .cs-video--wide { flex: 1 1 100%; max-width: 960px; }
 .cs-video figcaption { margin-top: .6rem; font-size: .9rem; color: var(--ash); }
+.cs-video__kind { display: block; margin-bottom: .2rem; font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: inherit; }
+.cs-video__note { display: block; margin-top: .35rem; font-size: .82rem; line-height: 1.45; }
 .cs-video[hidden], .cs-sec[hidden] { display: none; }
 .storyboard-img button { all: unset; box-sizing: border-box; cursor: zoom-in; display: block; border-radius: var(--radius); overflow: hidden; }
 .storyboard-img button:focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; }
